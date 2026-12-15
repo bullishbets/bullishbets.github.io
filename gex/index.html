@@ -87,7 +87,7 @@ svg text{font-family:var(--mono)}.panel svg{max-width:560px;margin:0 auto}
 .asof{flex-wrap:wrap}.asof .ok{color:var(--gr)}.asof .bad{color:var(--rd)}.asof .msg{flex-basis:100%;color:#8e9aa4}
 .zm button{background:none;border:1px solid var(--ln);color:var(--dm);font:700 9px/1 var(--mono);padding:3px 6px;letter-spacing:.08em;margin-left:4px;border-radius:3px;cursor:pointer}.zm button.on{color:var(--tx);border-color:var(--am)}
 .ph .zm{margin:-3px 0}
-.sch{padding:8px 9px 6px;border-bottom:1px solid var(--ln);background:var(--pn2)}.sct{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:12.5px}.scn{font-weight:600;color:var(--tx)}.scp{font-weight:700;color:#fff}.scd{margin-left:auto;font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--dm)}.scb{display:flex;justify-content:space-between;margin-top:7px}.scb .zm button{margin:0 4px 0 0}.gw{padding:7px 9px;font-size:10.5px;color:#aeb9c2;border-top:1px solid var(--ln);line-height:1.5}
+.sch{padding:8px 9px 6px;border-bottom:1px solid var(--ln);background:var(--pn2)}.sct{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:12.5px}.scn{font-weight:600;color:var(--tx)}.scp{font-weight:700;color:#fff}.scd{margin-left:auto;font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--dm)}.scb{display:flex;justify-content:space-between;margin-top:7px}.scb .zm button{margin:0 4px 0 0}.scb{flex-wrap:wrap;gap:6px 4px;align-items:center}.scb+.scb{margin-top:6px}.scb .zm{display:flex;flex-wrap:nowrap;align-items:center}.scb .zm button{white-space:nowrap}.scb .zm:last-child button{margin:0 0 0 4px}.gw{padding:7px 9px;font-size:10.5px;color:#aeb9c2;border-top:1px solid var(--ln);line-height:1.5}
 @media (max-width:380px){.brand small{display:none}.seg button{padding:8px 11px}}
 @media (min-width:900px){.wrap{max-width:1100px;display:grid;grid-template-columns:440px 1fr;gap:0 14px;align-items:start}.left{position:sticky;top:8px}.tabs{position:static}}
 </style>
@@ -110,7 +110,8 @@ svg text{font-family:var(--mono)}.panel svg{max-width:560px;margin:0 auto}
 </div>
 <script>
 var D={"SPY":{"ticker":"SPY","source":"https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json","cboe_timestamp":"2026-12-15 19:00:39","underlying_last_trade_et":"2026-12-15T13:45:38","options_last_trade_et":"2026-12-15T13:45:38","spot":691.655,"prev_close":697.43,"iv30":21.066,"net_gex":-16070248810,"net_gex_model_at_spot":-15461009718,"call_wall":700.0,"put_wall":700.0,"magnet":700.0,"call_levels":[700.0,710.0],"zero_gamma":716.87,"regime":"FAST","nearest_expiry":"2026-12-15","atm_iv":0.2732,"expected_move":11.9,"em_high":703.56,"em_low":679.75,"pct":{"call_wall":1.21,"put_wall":1.21,"magnet":1.21,"zero_gamma":3.65},"strikes":[667.0,668.0,669.0,670.0,671.0,672.0,673.0,674.0,675.0,676.0,677.0,678.0,679.0,680.0,681.0,682.0,683.0,684.0,685.0,686.0,687.0,688.0,689.0,690.0,691.0,692.0,693.0,694.0,695.0,696.0,697.0,698.0,699.0,700.0,701.0,702.0,703.0,704.0,705.0,706.0,707.0,708.0,709.0,710.0,711.0,712.0,713.0,714.0,715.0,716.0,717.0],"strike_gex":[[667.0,1631825,-48769556],[668.0,1502899,-16261510],[669.0,1305996,-13492369],[670.0,61157666,-802803773],[671.0,2186897,-17126529],[672.0,1626706,-22986717],[673.0,2493303,-12240718],[674.0,3108843,-18482803],[675.0,55041062,-663063352],[676.0,5313967,-21481378],[677.0,2001618,-17623668],[678.0,2638589,-103730584],[679.0,3441561,-24627679],[680.0,129006908,-1328806004],[681.0,3194427,-23387318],[682.0,2721015,-92411908],[683.0,751498,-43918668],[684.0,1009826,-106402613],[685.0,70074888,-1021766552],[686.0,2470676,-120965802],[687.0,11382349,-73688860],[688.0,8289340,-199006354],[689.0,6916323,-136660855],[690.0,123186712,-1527913728],[691.0,23214716,-479427513],[692.0,17456233,-564060663],[693.0,21870306,-442769701],[694.0,15260438,-244191407],[695.0,136253078,-1246939124],[696.0,32272680,-186735928],[697.0,40863930,-178627131],[698.0,149432582,-330296458],[699.0,71569799,-129071920],[700.0,412648852,-2210613943],[701.0,83264869,-104163620],[702.0,123866213,-291482797],[703.0,101010430,-92139419],[704.0,54519190,-181957994],[705.0,269017426,-506495059],[706.0,67730267,-189134846],[707.0,79894157,-54547510],[708.0,51929157,-69274595],[709.0,51745313,-66241576],[710.0,291973191,-685364350],[711.0,42096637,-44096724],[712.0,44817222,-83487175],[713.0,31223913,-30219684],[714.0,29673079,-39724222],[715.0,178732281,-498496291],[716.0,37494749,-125997808],[717.0,27106679,-37469107]],"expiries":[{"date":"2026-12-15","atm_iv":0.2732,"share":0.1037},{"date":"2026-12-16","atm_iv":0.2725,"share":0.0564},{"date":"2026-12-17","atm_iv":0.2671,"share":0.0139},{"date":"2026-12-18","atm_iv":0.262,"share":0.2446},{"date":"2026-12-21","atm_iv":0.2207,"share":0.0104},{"date":"2026-12-22","atm_iv":0.2254,"share":0.0041}],"grid":[[-420215,-1547102,-120123,-4367861,-634341,-323724],[-202358,-1186638,-70753,-9088676,-977679,-30138],[-325207,-1150807,-137919,-1179319,-1449655,-203362],[-1624027,-25610907,-3253029,-304898146,1121530,-2612087],[-806608,-2184409,-578417,-5830002,-1204003,-811583],[-939647,-1294323,-429113,-1907615,-913862,-28942],[-335827,-1501321,-576647,-825121,-1119616,-322911],[-664431,-4035670,-570285,-1257726,-2458812,-135766],[-9770138,-12457188,-11787447,-168981087,2958965,-3079088],[-1139804,-6661151,-4811374,-4208032,-376538,-45877],[-2204023,-2072371,-669598,-5656444,-664575,-6745],[-3488013,-3078131,-48390148,-14418382,-2843339,-76303],[-2533536,-2761248,-706768,-6502136,-1232324,-121175],[-23420853,-189953652,-16512376,-472294385,-219579,-6969280],[-8104157,-3041582,-729348,-4995074,-715666,-931323],[-5471117,-6717505,-940030,-28350245,-1139421,-38271],[-10256849,-8679943,-1938327,-11101393,-502402,-47073],[-9466123,-6406793,-635393,-37882338,-287319,-23967],[-109562978,-77526525,-16190326,-389988012,-5951608,-2751249],[-20883490,-9254007,-2363278,-9039020,-4448422,-57933],[-16566242,-24403459,-1996307,-7664998,-900132,-2660595],[-52234320,-19465074,-3549150,-91417821,-1445924,-374672],[-71197709,-36939294,-1550021,-9565724,-1960237,-111942],[-450281567,-79328177,-9723783,-358558775,-8010776,-4852084],[-259802694,-159691583,-3242026,-17366583,-9716989,482931],[-274461035,-134887475,-9076286,-82287477,-2749336,-437245],[-327505502,-19690011,-3516333,-43710809,-3007473,-762118],[-106170834,-21093980,-3900573,-19677956,-2783062,318510],[-162842334,-81061037,-21054035,-472059593,18172712,11290],[-50082489,-16937327,-505368,-70018295,-4229177,-357020],[-38650770,-22430784,188389,-46663651,2974369,1947608],[-13706734,-9375613,-4729713,-92106267,-1436786,-464418],[-47911761,-4308111,2111407,2719485,102518,-115100],[-26245152,-59697677,7935478,-699162264,34983602,-2946144],[766184,429639,8076793,-14191387,-1582790,-750110],[3872061,4105036,-3072343,-153007852,615875,-1180419],[6172336,985094,2582235,6306523,-1167455,110029],[-536845,1549877,-1956888,-115649922,-488481,-2048117],[1230410,14912364,-18504952,4642982,14045049,-1107178],[490825,-2944757,-895109,-132351452,136627,-956343],[358599,3010822,-2269514,27315781,15404,1160279],[154806,1519691,-705812,-15586411,744848,-334679],[291337,5987009,-9559313,-4052700,-2562047,-154854],[384958,9893275,12315251,-150274351,7510192,970646],[131413,740877,-535793,6529069,1397272,-1230219],[0,3386786,1499359,-49027694,3172230,991217],[0,577843,641804,1992959,5259909,1266433],[0,2293720,-110747,-9629205,1059387,1031162],[0,7939687,2798849,-17073715,4252809,1666077],[0,1580781,-229339,-9027539,849471,1301499],[0,861144,558564,-9877105,2397578,1376653]],"profile":[[651.88,-11698977227],[653.61,-11911474228],[655.34,-12124970418],[657.07,-12339157823],[658.8,-12554283494],[660.53,-12771470762],[662.26,-12993015699],[663.99,-13222391308],[665.72,-13463596235],[667.45,-13719671672],[669.18,-13990670058],[670.91,-14271824484],[672.63,-14553163545],[674.36,-14820512441],[676.09,-15057459859],[677.82,-15250756964],[679.55,-15393388496],[681.28,-15482233054],[683.01,-15520766565],[684.74,-15534216181],[686.47,-15569712634],[688.2,-15640877088],[689.93,-15658760745],[691.65,-15461009718],[693.38,-14941332112],[695.11,-14128967518],[696.84,-13127096116],[698.57,-12004558484],[700.3,-10774436897],[702.03,-9455006344],[703.76,-8107689196],[705.49,-6806853977],[707.22,-5594409461],[708.95,-4470747169],[710.68,-3415670530],[712.4,-2410054397],[714.13,-1444329611],[715.86,-516594359],[717.59,372331447],[719.32,1222228728],[721.05,2034253407],[722.78,2810293943],[724.51,3552180194],[726.24,4261304479],[727.97,4938621758],[729.7,5584798891],[731.43,6200345071]],"n_options":12968},"QQQ":{"ticker":"QQQ","source":"https://cdn-api.cboe.com/api/global/delayed_quotes/options/QQQ.json","cboe_timestamp":"2026-12-15 19:00:30","underlying_last_trade_et":"2026-12-15T13:45:28","options_last_trade_et":"2026-12-15T13:45:28","spot":630.22,"prev_close":631.8,"iv30":28.174,"net_gex":-8076792772,"net_gex_model_at_spot":-7578592406,"call_wall":650.0,"put_wall":630.0,"magnet":630.0,"call_levels":[650.0,680.0],"zero_gamma":652.6,"regime":"FAST","nearest_expiry":"2026-12-15","atm_iv":0.3541,"expected_move":14.06,"em_high":644.28,"em_low":616.16,"pct":{"call_wall":3.14,"put_wall":-0.03,"magnet":-0.03,"zero_gamma":3.55},"strikes":[605.0,606.0,607.0,608.0,609.0,610.0,611.0,612.0,613.0,614.0,615.0,616.0,617.0,618.0,619.0,620.0,621.0,622.0,623.0,624.0,625.0,626.0,627.0,628.0,629.0,630.0,631.0,632.0,633.0,634.0,635.0,636.0,637.0,638.0,639.0,640.0,641.0,642.0,643.0,644.0,645.0,646.0,647.0,648.0,649.0,650.0,651.0,652.0,653.0,654.0,655.0],"strike_gex":[[605.0,32523177,-292931208],[606.0,90437,-8694250],[607.0,9056,-5909719],[608.0,52705,-10061572],[609.0,107158,-8985182],[610.0,72041598,-601086896],[611.0,393364,-6844992],[612.0,259913,-9018704],[613.0,102591,-5926441],[614.0,316987,-17476236],[615.0,59292606,-335165170],[616.0,761309,-34671747],[617.0,1467093,-36825917],[618.0,5150515,-18385295],[619.0,1502720,-23300086],[620.0,95161008,-852418435],[621.0,3793480,-23131921],[622.0,3260905,-42421946],[623.0,3080944,-52678175],[624.0,4476823,-46267893],[625.0,52795262,-766221678],[626.0,6049208,-43162999],[627.0,4840002,-57597493],[628.0,6602119,-85113933],[629.0,16835033,-63350724],[630.0,152007756,-1333323626],[631.0,16376611,-80328304],[632.0,34215152,-166573636],[633.0,49171139,-86090949],[634.0,40363098,-187758435],[635.0,138034345,-743436493],[636.0,95714276,-61610532],[637.0,43730685,-42991021],[638.0,34205778,-75550858],[639.0,34889757,-35223903],[640.0,215845539,-843408707],[641.0,22029198,-28635248],[642.0,39033309,-30662362],[643.0,22642797,-19098943],[644.0,25163840,-17286862],[645.0,199253618,-407959697],[646.0,55124508,-45501897],[647.0,22464464,-15901110],[648.0,23826266,-14915078],[649.0,15147903,-10701305],[650.0,421471032,-870582700],[651.0,31191759,-11646826],[652.0,24149568,-15529392],[653.0,18399872,-10228704],[654.0,12916601,-12315513],[655.0,197887765,-260149747]],"expiries":[{"date":"2026-12-15","atm_iv":0.3541,"share":0.0977},{"date":"2026-12-16","atm_iv":0.3647,"share":0.0273},{"date":"2026-12-17","atm_iv":0.3644,"share":0.0131},{"date":"2026-12-18","atm_iv":0.3648,"share":0.2661},{"date":"2026-12-21","atm_iv":0.3003,"share":0.0075},{"date":"2026-12-22","atm_iv":0.3075,"share":0.0043}],"grid":[[-1286219,-5580023,-6447855,-92381839,-2150874,-8291154],[-1932426,-1362040,-127891,-3693947,-144016,-94330],[-879152,-1255716,-147909,-774496,-1484251,0],[-1513841,-2121880,-152834,-5072430,-173487,-11915],[-3444480,-502350,-135437,-3899168,-22520,-28636],[-5171248,-6267219,-7726368,-247932774,-3759680,-778865],[-1183429,-3950166,-77529,-664517,-72445,-8579],[-1088464,-4608805,-1296387,-1148438,-135914,-4409],[-1046006,-1787774,-436418,-730647,-115340,-344114],[-4748492,-4742495,-711225,-6436218,-34475,-138218],[-6748200,-14220931,-11973941,-107202429,-4378681,-5491293],[-4771846,-22664483,-721750,-3601127,-707373,-47105],[-2386161,-4343888,-7564757,-19857591,-260787,-315120],[-6375926,-2746163,-590325,-1331974,-157799,-59815],[-2841803,-12827753,-518316,-4178980,-478201,-243470],[-43810398,-19800398,-5290401,-314308718,-5960161,-615823],[-9218524,-923675,-125587,-5292625,-2424092,-538215],[-15372030,-10390157,-973521,-10508833,-693511,-98659],[-12449839,-19597361,-534759,-10124723,-3177,-299273],[-17710134,-4991088,-1766327,-6371994,-645810,-601048],[-121192044,-13886270,-12111166,-268118116,-7273428,-815127],[-27722336,-3056835,-1529927,-4626638,-510293,-39321],[-29694878,-8972353,-1013040,-9438917,-513510,-594654],[-56468080,-6288349,-1401956,-11288850,-1567261,-74709],[-22975115,-11829368,-6970461,-2322693,-1003349,-423312],[-404766194,-21435974,-4313504,-353999554,-3989407,-1724226],[-47264093,-3526775,-1599949,-9880976,-629526,-108668],[-94670772,-10777484,-2829769,-21063938,-1293527,-271749],[-28240017,-10894095,-2302873,12541984,-3012828,112361],[-25967766,-6238781,-1124290,-109973773,-791455,-52626],[-114797292,-17375949,-5591223,-274798041,-4389285,-287596],[9564028,-3395587,471330,29867689,-634213,56717],[13192878,-3813338,-3425932,-3460804,-2510955,48456],[-32370065,-2237776,515218,-4936039,128169,44960],[15436453,-9123400,-472998,-3016760,-49846,-373744],[3828789,-1030596,-3121178,-336636712,-5920443,-634928],[1231091,3026848,154383,-11664778,103981,627937],[1700077,-1440006,12387919,-3125388,275482,-33085],[1987475,-261184,3846979,1460818,-248832,352892],[490593,2991420,3424184,848927,-107397,240570],[2101465,4535446,-2550553,-128063687,-351820,-349039],[526022,1117220,703163,6597630,177777,-108946],[165226,3780969,-547628,2384851,542306,293435],[203394,-325447,1974686,4084174,495280,429825],[66090,422914,982219,1106218,76337,85075],[189771,13157489,-312539,-59754761,2622561,-2023459],[63111,-299948,-126422,18627057,429746,102551],[97785,2419961,641163,2362569,320681,967603],[0,668290,1078733,5718161,-11320,37970],[0,1014669,438523,-3707848,132260,493294],[0,2545668,2836918,-47154233,-901155,1178147]],"profile":[[593.98,-7771212208],[595.56,-7857669109],[597.13,-7944810486],[598.71,-8032767971],[600.28,-8121221234],[601.86,-8209189841],[603.44,-8294937658],[605.01,-8376079456],[606.59,-8449939428],[608.16,-8514110606],[609.74,-8566991893],[611.31,-8607915220],[612.89,-8636543251],[614.46,-8651700718],[616.04,-8650433352],[617.62,-8628157488],[619.19,-8580052461],[620.77,-8503274129],[622.34,-8399548303],[623.92,-8276467985],[625.49,-8143271283],[627.07,-7999254827],[628.64,-7823381109],[630.22,-7578592406],[631.8,-7230950466],[633.37,-6767926224],[634.95,-6204168239],[636.52,-5575958748],[638.1,-4928101011],[639.67,-4297115902],[641.25,-3700003102],[642.82,-3135872898],[644.4,-2596153846],[645.98,-2073319075],[647.55,-1563465332],[649.13,-1064871679],[650.7,-576139229],[652.28,-95554803],[653.85,378545481],[655.43,847229511],[657.0,1310769293],[658.58,1768828157],[660.16,2220798021],[661.73,2666050638],[663.31,3104008868],[664.88,3534076603],[666.46,3955520850]],"n_options":11160}};
-var st={tk:'SPY',tab:'levels',zoom:'all',tf:5};
+var st={tk:'SPY',tab:'levels',zoom:'all',tf:5,tf5:15,rng:'1D',px:true,xm:true};
+try{var _p=JSON.parse(localStorage.getItem('gexdesk.chart')||'{}');if(['1D','5D','1M','3M','1Y'].indexOf(_p.rng)>=0)st.rng=_p.rng;if(typeof _p.px==='boolean')st.px=_p.px;if(typeof _p.xm==='boolean')st.xm=_p.xm;if([1,5,15].indexOf(_p.tf)>=0)st.tf=_p.tf;if([5,15,30].indexOf(_p.tf5)>=0)st.tf5=_p.tf5;if(_p.zoom==='px')st.zoom='px'}catch(e){}
 (function(){var h=decodeURIComponent(location.hash.replace('#','')).split(':');if(D[h[0]])st.tk=h[0];if(h[1])st.tab=h[1];})();
 function f2(x){return Number(x).toFixed(2)}
 function lv(x){return Math.abs(x-Math.round(x))<1e-9?Math.round(x).toFixed(0):Number(x).toFixed(2)}
@@ -267,60 +268,147 @@ function loadChart(tk){CHL[tk]=true;return getJ(CURL(tk)+'&_='+Date.now(),12000)
  var rth=bars.filter(function(b){return b.d===day&&b.m>=570&&b.m<960}),lb=bars[bars.length-1];
  CH[tk]={day:day,bars:rth,got:Date.now(),ext:!!(lb&&!(lb.d===day&&lb.m>=570&&lb.m<960))};CHL[tk]=false;return true},
  function(e){CH[tk]={err:String(e&&e.message||e),bars:[],got:Date.now()};CHL[tk]=false;throw e})}
+var RNG=['1D','5D','1M','3M','1Y'],CD={},CDL={},C5={},C5L={};
+function LURL(t,r){return 'https://ts-api.cnbc.com/harmony/app/charts/'+r+'.json?symbol='+encodeURIComponent(t)}
+function pjBar(p){var tt=String(p.tradeTime);return {d:tt.slice(0,8),m:+tt.slice(8,10)*60+(+tt.slice(10,12)),o:num(p.open),h:num(p.high),l:num(p.low),c:num(p.close)}}
+function okBar(b){return isFinite(b.c)&&isFinite(b.h)&&isFinite(b.l)&&isFinite(b.o)}
+/* Daily bars: CNBC's range files are mislabeled (1M.json and 3M.json return ~1y and ~2y), so one daily file is fetched and every range is cut by calendar date, labeled by the dates actually returned. */
+function loadDaily(tk){CDL[tk]=true;return getJ(LURL(tk,'1Y')+'&_='+Date.now(),15000).then(function(j){
+ var seen={},bars=(j.barData&&j.barData.priceBars||[]).map(pjBar).filter(okBar).filter(function(b){if(seen[b.d])return false;seen[b.d]=1;return true}).sort(function(p,q){return p.d<q.d?-1:1});
+ if(bars.length<20)throw new Error('too few daily bars');CD[tk]={bars:bars,got:Date.now()};CDL[tk]=false;return true},
+ function(e){CD[tk]={err:String(e&&e.message||e),bars:[],got:Date.now()};CDL[tk]=false;throw e})}
+function load5D(tk){C5L[tk]=true;return getJ(LURL(tk,'5D')+'&_='+Date.now(),15000).then(function(j){
+ var bars=(j.barData&&j.barData.priceBars||[]).map(pjBar).filter(okBar).filter(function(b){return b.m>=570&&b.m<960}),dm={};bars.forEach(function(b){dm[b.d]=1});
+ var days=Object.keys(dm).sort().slice(-5);bars=bars.filter(function(b){return dm[b.d]&&days.indexOf(b.d)>=0});
+ if(!bars.length)throw new Error('no regular-session bars');C5[tk]={bars:bars,days:days,got:Date.now()};C5L[tk]=false;return true},
+ function(e){C5[tk]={err:String(e&&e.message||e),bars:[],days:[],got:Date.now()};C5L[tk]=false;throw e})}
+function prefSave(){try{localStorage.setItem('gexdesk.chart',JSON.stringify({rng:st.rng,px:st.px,xm:st.xm,tf:st.tf,tf5:st.tf5,zoom:st.zoom}))}catch(e){}}
+function chartLoads(tk,manual){var j=[],c=CH[tk],cd=CD[tk],c5=C5[tk],now=Date.now();
+ if(!CHL[tk]&&(manual||!c||(!c.err&&now-c.got>60000)))j.push(loadChart(tk));
+ if(!CDL[tk]&&(manual||!cd||(!cd.err&&now-cd.got>300000)))j.push(loadDaily(tk));
+ if(st.rng==='5D'&&!C5L[tk]&&(manual||!c5||(!c5.err&&now-c5.got>60000)))j.push(load5D(tk));
+ return j}
 function loadOpts(){return getJ('data/gex.json?_='+Date.now(),8000).then(function(j){var n=0;
  Object.keys(D).forEach(function(k){if(j[k]&&j[k].cboe_timestamp&&j[k].strike_gex&&j[k].cboe_timestamp>D[k].cboe_timestamp){D[k]=j[k];n++}});return n})}
 function interp(P,x){if(!P||P.length<2||x<P[0][0]||x>P[P.length-1][0])return null;for(var i=0;i<P.length-1;i++){if(x>=P[i][0]&&x<=P[i+1][0]){var f=(x-P[i][0])/((P[i+1][0]-P[i][0])||1);return P[i][1]+f*(P[i+1][1]-P[i][1])}}return null}
 function eff(tk){var d=D[tk],l=LV[tk];if(!l||!isFinite(l.last))return d;var e={};for(var k in d)e[k]=d[k];e.spot=l.last;if(isFinite(l.prev))e.prev_close=l.prev;e.live=l;e.net_at_spot=interp(d.profile,l.last);return e}
 function dayLbl(s){return ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][+s.slice(4,6)-1]+' '+(+s.slice(6,8))}
+function dsp(s){return s.slice(4,6)+'/'+s.slice(6,8)}
+function dnum(s){return Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8))}
+function dstr(ms){var x=new Date(ms);return x.getUTCFullYear()+('0'+(x.getUTCMonth()+1)).slice(-2)+('0'+x.getUTCDate()).slice(-2)}
+function addD(s,n){return dstr(dnum(s)+n*864e5)}
+function addM(s,n){var x=new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1+n,1)),last=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(+s.slice(6,8),last));return dstr(x.getTime())}
+function dowOf(s){return new Date(dnum(s)).getUTCDay()}
+function yyl(s){return dayLbl(s)+' \u2019'+s.slice(2,4)}
+var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function priorLv(cd,ref){
+ if(!cd||cd.err||!cd.bars.length||!ref)return null;
+ var bars=cd.bars.filter(function(b){return b.d<ref}),pd=bars[bars.length-1];if(!pd)return null;
+ var mon=addD(ref,-((dowOf(ref)+6)%7)),ws=addD(mon,-7),pw=bars.filter(function(b){return b.d>=ws&&b.d<mon}),o={pd:pd,pw:null};
+ if(pw.length){var h=-Infinity,l=Infinity;pw.forEach(function(b){h=Math.max(h,b.h);l=Math.min(l,b.l)});o.pw={h:h,l:l,from:pw[0].d,to:pw[pw.length-1].d,n:pw.length}}
+ return o}
+function expMag(d){var out=[];if(!d.grid||!d.expiries||!d.strikes)return out;var nS=d.strikes.length;
+ for(var i=1;i<d.expiries.length;i++){var bk=-1,bv=0;for(var r=0;r<nS;r++){var v=d.grid[r][i];if(Math.abs(v)>Math.abs(bv)){bv=v;bk=r}}
+  if(bk>0&&bk<nS-1&&bv!==0)out.push({date:d.expiries[i].date,px:d.strikes[bk],net:bv})}
+ return out}
 function chart(d,a){
- var tk=d.ticker,c=CH[tk],s=d.spot,ch=s-d.prev_close;
+ var tk=d.ticker,c=CH[tk],cd=CD[tk],c5=C5[tk],s=d.spot,ch=s-d.prev_close,R=st.rng;
  function tb(attr,val,cur,lab){return '<button data-'+attr+'="'+val+'" class="'+(String(cur)===String(val)?'on':'')+'">'+lab+'</button>'}
- var head='<div class="sch"><div class="sct"><span class="scn">Session chart</span> <span class="n scp">'+f2(s)+'</span> <span class="n '+(ch>=0?'up':'dn')+'">'+sg(ch)+' ('+sg(ch/d.prev_close*100)+'%)</span><span class="scd">'+tk+(c&&c.day?' \u00b7 '+dayLbl(c.day):'')+'</span></div>'
-  +'<div class="scb"><span class="zm">'+tb('tf',1,st.tf,'1m')+tb('tf',5,st.tf,'5m')+tb('tf',15,st.tf,'15m')+'</span><span class="zm">'+tb('z','all',st.zoom==='px'?'px':'all','FIT LEVELS')+tb('z','px',st.zoom,'FIT PRICE')+'</span></div></div>';
- if(!c||c.err||!c.bars.length)return '<div class="panel">'+head+'<div class="note" style="padding:44px 9px;text-align:center">'+(c&&c.err?'Chart feed failed ('+esc(c.err)+'). Tap REFRESH to retry.':(c?'No regular-session bars yet.':'Loading session chart\u2026'))+'</div></div>';
- var src=c.bars.slice(),l=d.live,lb0=src[src.length-1];
- if(l&&l.t&&!l.ext&&String(l.t).slice(0,10).replace(/-/g,'')===c.day){var lt=String(l.t),lm=+lt.slice(11,13)*60+(+lt.slice(14,16));if(lm>=lb0.m&&lm<960){if(lm===lb0.m){lb0=src[src.length-1]={m:lb0.m,o:lb0.o,h:Math.max(lb0.h,s),l:Math.min(lb0.l,s),c:s}}else src.push({m:lm,o:s,h:s,l:s,c:s})}}
- var tf=+st.tf||5,B=[],cur=null;
- src.forEach(function(b){var k=570+Math.floor((b.m-570)/tf)*tf;if(!cur||cur.m!==k){cur={m:k,o:b.o,h:b.h,l:b.l,c:b.c};B.push(cur)}else{cur.h=Math.max(cur.h,b.h);cur.l=Math.min(cur.l,b.l);cur.c=b.c}});
- var W=360,H=330,pl=4,pr=W-46,t=8,bt=H-22;
- var hi=-Infinity,lo=Infinity;B.forEach(function(b){hi=Math.max(hi,b.h);lo=Math.min(lo,b.l)});hi=Math.max(hi,s);lo=Math.min(lo,s);
- var LS=a.L.map(function(x){return {px:x.px,kinds:x.kinds.filter(function(k){return k!=='hv'})}}).filter(function(x){return x.kinds.length});
- if(st.zoom!=='px')LS.forEach(function(x){if(Math.abs(x.px-s)/s<=0.04){hi=Math.max(hi,x.px);lo=Math.min(lo,x.px)}});
+ function msg1(t){return '<div class="note" style="padding:44px 9px;text-align:center">'+t+'</div>'}
+ var ref=(c&&c.day)||(c5&&c5.days&&c5.days.length&&c5.days[c5.days.length-1])||(cd&&cd.bars.length&&cd.bars[cd.bars.length-1].d)||'';
+ var PL=st.px?priorLv(cd,ref):null,EM=st.xm?expMag(d):[];
+ var B=[],NS=1,ticks=[],span='',tfNow=0,kind=R==='1D'?'m':R==='5D'?'m':'d',src,i;
+ var ctl='<div class="scb"><span class="zm">'+RNG.map(function(r){return tb('rg',r,R,r)}).join('')+'</span><span class="zm">'+tb('z','all',st.zoom==='px'?'px':'all','FIT LEVELS')+tb('z','px',st.zoom,'FIT PRICE')+'</span></div>'
+  +'<div class="scb"><span class="zm">'+(R==='1D'?tb('tf',1,st.tf,'1m')+tb('tf',5,st.tf,'5m')+tb('tf',15,st.tf,'15m'):R==='5D'?tb('tf5',5,st.tf5,'5m')+tb('tf5',15,st.tf5,'15m')+tb('tf5',30,st.tf5,'30m'):'<span class="dim n" style="font-size:9px;letter-spacing:.08em">DAILY CANDLES</span>')+'</span>'
+  +'<span class="zm">'+tb('tg','px',st.px?'px':'','PREV D/W')+tb('tg','xm',st.xm?'xm':'','EXP MAG')+'</span></div>';
+ function head(){return '<div class="sch"><div class="sct"><span class="scn">'+(R==='1D'?'Session chart':R+' chart')+'</span> <span class="n scp">'+f2(s)+'</span> <span class="n '+(ch>=0?'up':'dn')+'">'+sg(ch)+' ('+sg(ch/d.prev_close*100)+'%)</span><span class="scd">'+tk+(span?' \u00b7 '+span:'')+'</span></div>'+ctl+'</div>'}
+ var l=d.live;
+ if(R==='1D'){
+  if(!c||c.err||!c.bars.length)return '<div class="panel">'+head()+msg1(c&&c.err?'Chart feed failed ('+esc(c.err)+'). Tap REFRESH to retry.':(c?'No regular-session bars yet.':'Loading session chart\u2026'))+'</div>';
+  span=dayLbl(c.day);
+  src=c.bars.slice();var lb0=src[src.length-1];
+  if(l&&l.t&&!l.ext&&String(l.t).slice(0,10).replace(/-/g,'')===c.day){var lt=String(l.t),lm=+lt.slice(11,13)*60+(+lt.slice(14,16));if(lm>=lb0.m&&lm<960){if(lm===lb0.m){lb0=src[src.length-1]={m:lb0.m,o:lb0.o,h:Math.max(lb0.h,s),l:Math.min(lb0.l,s),c:s}}else src.push({m:lm,o:s,h:s,l:s,c:s})}}
+  var tf=+st.tf||5,cur=null;tfNow=tf;NS=390/tf;
+  src.forEach(function(b){var k=570+Math.floor((b.m-570)/tf)*tf;if(!cur||cur.m!==k){cur={m:k,i:(k-570)/tf,o:b.o,h:b.h,l:b.l,c:b.c};B.push(cur)}else{cur.h=Math.max(cur.h,b.h);cur.l=Math.min(cur.l,b.l);cur.c=b.c}});
+  [[600,'10:00'],[660,'11:00'],[720,'12:00'],[780,'13:00'],[840,'14:00'],[900,'15:00']].forEach(function(q){ticks.push({i:(q[0]-570)/tf,lab:q[1]})});
+ }else if(R==='5D'){
+  if(!c5||c5.err||!c5.bars.length)return '<div class="panel">'+head()+msg1(c5&&c5.err?'5-day feed failed ('+esc(c5.err)+'). Tap REFRESH to retry.':'Loading 5-day chart\u2026')+'</div>';
+  var tf5=+st.tf5||15,per=390/tf5,days=c5.days,cur5=null;tfNow=tf5;NS=per*days.length;
+  c5.bars.forEach(function(b){var di=days.indexOf(b.d);if(di<0)return;var k=570+Math.floor((b.m-570)/tf5)*tf5,idx=di*per+(k-570)/tf5;
+   if(!cur5||cur5.i!==idx){cur5={i:idx,d:b.d,o:b.o,h:b.h,l:b.l,c:b.c};B.push(cur5)}else{cur5.h=Math.max(cur5.h,b.h);cur5.l=Math.min(cur5.l,b.l);cur5.c=b.c}});
+  days.forEach(function(dd,di){ticks.push({i:di*per,lab:'',sep:1});ticks.push({i:di*per+per/2,lab:dayLbl(dd),mid:1})});
+  span=dsp(days[0])+'\u2013'+dsp(days[days.length-1]);
+ }else{
+  if(!cd||cd.err||!cd.bars.length)return '<div class="panel">'+head()+msg1(cd&&cd.err?'Daily feed failed ('+esc(cd.err)+'). Tap REFRESH to retry.':'Loading daily chart\u2026')+'</div>';
+  var all=cd.bars.slice(),last=all[all.length-1];
+  if(c&&c.bars&&c.bars.length&&c.day>last.d){var f0=c.bars[0],h=-Infinity,lo2=Infinity,cc=c.bars[c.bars.length-1].c;c.bars.forEach(function(b){h=Math.max(h,b.h);lo2=Math.min(lo2,b.l)});
+   if(l&&l.t&&!l.ext&&String(l.t).slice(0,10).replace(/-/g,'')===c.day){cc=s;h=Math.max(h,s);lo2=Math.min(lo2,s)}
+   all.push({d:c.day,m:0,o:f0.o,h:h,l:lo2,c:cc,today:1});last=all[all.length-1]}
+  var cut=R==='1M'?addM(last.d,-1):R==='3M'?addM(last.d,-3):addM(last.d,-12);
+  B=all.filter(function(b){return b.d>=cut});B.forEach(function(b,j){b.i=j});NS=B.length;
+  span=(R==='1Y'||R==='3M'?yyl(B[0].d)+' \u2013 '+yyl(B[B.length-1].d):dayLbl(B[0].d)+' \u2013 '+dayLbl(B[B.length-1].d));
+  var pm='';B.forEach(function(b){var mo=b.d.slice(0,6);if(R==='1M'){if(dowOf(b.d)===1||b.i===0)ticks.push({i:b.i,lab:dsp(b.d).replace(/^0/,'').replace('/0','/')})}else if(mo!==pm){ticks.push({i:b.i,lab:MON[+b.d.slice(4,6)-1]});pm=mo}});
+ }
+ var W=360,H=330,pl=4,pr=W-46,t=8,bt=H-22,hi=-Infinity,lo=Infinity;
+ B.forEach(function(b){hi=Math.max(hi,b.h);lo=Math.min(lo,b.l)});hi=Math.max(hi,s);lo=Math.min(lo,s);
+ /* level items */
+ var IT=[],COL={mg:'#ff8c42',cw:'#2fbf74',cl:'#7fd8a6',pw:'#ef5a78',zg:'#f0d43a',emh:'#8995a0',eml:'#8995a0'},NMS={cw:'call wall',pw:'put wall',mg:'magnet',zg:'tipping pt',cl:'call level',emh:'EM high',eml:'EM low'},ORD=['mg','cw','pw','zg','cl','emh','eml'];
+ a.L.map(function(x){return {px:x.px,kinds:x.kinds.filter(function(k){return k!=='hv'})}}).filter(function(x){return x.kinds.length}).forEach(function(x){
+  var ks=x.kinds.slice().sort(function(p,q){return ORD.indexOf(p)-ORD.indexOf(q)}),k0=ks[0],em=k0==='emh'||k0==='eml';
+  IT.push({px:x.px,col:COL[k0],nm:ks.map(function(k){return NMS[k]}).join(' \u00b7 '),w:k0==='mg'?2.2:(k0==='cw'||k0==='pw')?1.8:1.1,dash:em?'2 3':(k0==='zg'||k0==='cl')?'6 3':'',op:em?1:(k0==='zg'||k0==='cl')?1:.85,g:'gex'})});
+ var em2={};EM.forEach(function(e){(em2[e.px]=em2[e.px]||[]).push(dsp(e.date.replace(/-/g,'')))});
+ Object.keys(em2).forEach(function(k){var px=+k,nm=em2[k].join(', ')+' mag',hit=IT.filter(function(x){return Math.abs(x.px-px)<1e-6&&x.g==='gex'})[0];
+  if(hit){hit.nm+=' \u00b7 '+((hit.nm+nm).length<=34?nm:'+'+em2[k].length+' exp');hit.xm=1}else IT.push({px:px,col:'#3cc8d8',nm:nm,w:1.3,dash:'1 3.5',op:1,g:'xm'})});
+ if(PL){var P1='#6ea8ff',P2='#b78cff';
+  IT.push({px:PL.pd.h,col:P1,nm:'PD high',w:1.2,dash:'7 2 1 2',op:1,g:'pr'},{px:PL.pd.l,col:P1,nm:'PD low',w:1.2,dash:'7 2 1 2',op:1,g:'pr'},{px:PL.pd.c,col:P1,nm:'PD close',w:1,dash:'1 2',op:1,g:'pr'});
+  if(PL.pw)IT.push({px:PL.pw.h,col:P2,nm:'PW high',w:1.2,dash:'9 3',op:1,g:'pr'},{px:PL.pw.l,col:P2,nm:'PW low',w:1.2,dash:'9 3',op:1,g:'pr'})}
+ if(st.zoom!=='px')IT.forEach(function(x){if(Math.abs(x.px-s)/s<=0.04){hi=Math.max(hi,x.px);lo=Math.min(lo,x.px)}});
  var pad=(hi-lo)*0.05||0.5;hi+=pad;lo-=pad;
- var slot=(pr-pl-6)/(390/tf);
- function X(m){return pl+3+((m-570)/tf+0.5)*slot}function Y(p){return t+(hi-p)/(hi-lo)*(bt-t)}
+ var slot=(pr-pl-6)/NS;
+ function X(i){return pl+3+(i+0.5)*slot}function Y(p){return t+(hi-p)/(hi-lo)*(bt-t)}
  var g='<rect x="'+pl+'" y="'+t+'" width="'+(pr-pl)+'" height="'+(bt-t)+'" fill="#080b0e" stroke="#1b2329"/>';
  var zy=Math.max(t,Math.min(bt,Y(d.zero_gamma)));
  g+='<rect x="'+pl+'" y="'+zy.toFixed(1)+'" width="'+(pr-pl)+'" height="'+(bt-zy).toFixed(1)+'" fill="#ef5260" opacity=".045"/>';
- var rng=hi-lo,stp=[0.25,0.5,1,2,2.5,5,10,20,25,50].filter(function(v){return rng/v<=9})[0]||100,ax=[];
+ var rng=hi-lo,stp=[0.25,0.5,1,2,2.5,5,10,20,25,50,100].filter(function(v){return rng/v<=9})[0]||200,ax=[];
  for(var v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp){var yy=Y(v);g+='<line x1="'+pl+'" x2="'+pr+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="#11181d"/>';ax.push([yy,v])}
- [[600,'10:00'],[660,'11:00'],[720,'12:00'],[780,'13:00'],[840,'14:00'],[900,'15:00']].forEach(function(q){var x=(pl+3+(q[0]-570)/390*(pr-pl-6)).toFixed(1);g+='<line x1="'+x+'" x2="'+x+'" y1="'+t+'" y2="'+bt+'" stroke="#11181d"/><text x="'+x+'" y="'+(bt+14)+'" font-size="8.5" fill="#8995a0" text-anchor="middle">'+q[1]+'</text>'});
- var COL={mg:'#ff8c42',cw:'#2fbf74',cl:'#7fd8a6',pw:'#ef5a78',zg:'#f0d43a',emh:'#8995a0',eml:'#8995a0'},NMS={cw:'call wall',pw:'put wall',mg:'magnet',zg:'tipping pt',cl:'call level',emh:'EM high',eml:'EM low'},ORD=['mg','cw','pw','zg','cl','emh','eml'],tags=[],offT=[],offB=[];
- LS.forEach(function(x){var ks=x.kinds.slice().sort(function(p,q){return ORD.indexOf(p)-ORD.indexOf(q)}),k0=ks[0],col=COL[k0],y=Y(x.px),nm=ks.map(function(k){return NMS[k]}).join(' \u00b7 ');
-  if(y<t||y>bt){(y<t?offT:offB).push({txt:(y<t?'\u2191 ':'\u2193 ')+lv(x.px)+' '+nm,col:col,px:x.px});return}
-  var em=k0==='emh'||k0==='eml',w=k0==='mg'?2.2:(k0==='cw'||k0==='pw')?1.8:1.1;
-  g+='<line x1="'+pl+'" x2="'+pr+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+(em?' stroke-dasharray="2 3"':k0==='zg'||k0==='cl'?' stroke-dasharray="6 3"':' opacity=".85"')+'/>';
-  tags.push({y:y,txt:lv(x.px),col:col,nm:nm})});
- B.forEach(function(b){var x=X(b.m),up=b.c>=b.o,col=up?'#2fbf74':'#ef5260',w=Math.max(1,slot*0.62),yo=Y(b.o),yc=Y(b.c),y1=Math.min(yo,yc),hh=Math.max(0.8,Math.abs(yc-yo));
-  g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b.h).toFixed(1)+'" y2="'+Y(b.l).toFixed(1)+'" stroke="'+col+'" stroke-width="'+(slot<3?0.8:1)+'"/>';
-  if(slot>=2.2)g+='<rect x="'+(x-w/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(up?'#0d2a1c':col)+'" stroke="'+col+'" stroke-width=".8"/>'});
- var lbx=B[B.length-1],sy=Y(s),sx=X(lbx.m);
+ var lastLx=-99;
+ ticks.forEach(function(q){var x=pl+3+q.i*slot;
+  if(q.mid){g+='<text x="'+x.toFixed(1)+'" y="'+(bt+14)+'" font-size="8.5" fill="#8995a0" text-anchor="middle">'+q.lab+'</text>';return}
+  g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+t+'" y2="'+bt+'" stroke="#11181d"/>';
+  if(q.lab&&x-lastLx>=(kind==='d'?23:0)){lastLx=x;g+='<text x="'+x.toFixed(1)+'" y="'+(bt+14)+'" font-size="8.5" fill="#8995a0" text-anchor="'+(kind==='d'?'start':'middle')+'">'+q.lab+'</text>'}});
+ var tags=[],offT=[],offB=[];
+ IT.forEach(function(x){var y=Y(x.px);
+  if(y<t||y>bt){(y<t?offT:offB).push({txt:(y<t?'\u2191 ':'\u2193 ')+lv(x.px)+' '+x.nm,col:x.col,px:x.px});return}
+  g+='<line x1="'+pl+'" x2="'+pr+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+x.col+'" stroke-width="'+x.w+'"'+(x.dash?' stroke-dasharray="'+x.dash+'"':'')+(x.op<1?' opacity="'+x.op+'"':'')+'/>';
+  tags.push({y:y,txt:lv(x.px),col:x.col,nm:x.nm})});
+ B.forEach(function(b){var x=X(b.i),up=b.c>=b.o,col=up?'#2fbf74':'#ef5260',yo=Y(b.o),yc=Y(b.c),y1=Math.min(yo,yc),hh=Math.max(0.8,Math.abs(yc-yo));
+  if(slot>=2.2){var w=Math.max(1,slot*0.62);
+   g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b.h).toFixed(1)+'" y2="'+Y(b.l).toFixed(1)+'" stroke="'+col+'" stroke-width="'+(slot<3?0.8:1)+'"/>';
+   g+='<rect x="'+(x-w/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(up?'#0d2a1c':col)+'" stroke="'+col+'" stroke-width=".8"/>'}
+  else{g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b.h).toFixed(1)+'" y2="'+Y(b.l).toFixed(1)+'" stroke="'+col+'" stroke-width=".6" opacity=".9"/>';
+   g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+y1.toFixed(1)+'" y2="'+(y1+hh).toFixed(1)+'" stroke="'+col+'" stroke-width="'+Math.max(0.9,slot*0.8).toFixed(2)+'"/>'}});
+ var lbx=B[B.length-1],sy=Y(s),sx=X(lbx.i);
  g+='<line x1="'+pl+'" x2="'+pr+'" y1="'+sy.toFixed(1)+'" y2="'+sy.toFixed(1)+'" stroke="#d9e0e6" stroke-dasharray="1.5 2.5" opacity=".8"/><circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="2.6" fill="#fff"/>';
  tags.push({y:sy,txt:f2(s),col:'#e6ecf1',spot:1});
- tags.sort(function(p,q){return p.y-q.y});var gp=12,n=tags.length,i;
+ tags.sort(function(p,q){return p.y-q.y});var gp=12,n=tags.length;
  for(i=0;i<n;i++)tags[i].ly=Math.max(tags[i].y,i?tags[i-1].ly+gp:t+6);
  if(n&&tags[n-1].ly>bt-6){tags[n-1].ly=bt-6;for(i=n-2;i>=0;i--)tags[i].ly=Math.min(tags[i].ly,tags[i+1].ly-gp)}
  var axs=ax.filter(function(q){return tags.every(function(tg){return Math.abs(tg.ly-q[0])>11})});
  axs.forEach(function(q){g+='<text x="'+(pr+5)+'" y="'+(q[0]+3).toFixed(1)+'" font-size="8.5" fill="#6c7a85">'+lv(Math.round(q[1]*100)/100)+'</text>'});
  tags.forEach(function(q){var ly=q.ly;
   g+='<rect x="'+(pr+1)+'" y="'+(ly-6).toFixed(1)+'" width="'+(W-pr-2)+'" height="12" rx="2" fill="'+q.col+'"/><text x="'+(pr+4)+'" y="'+(ly+3).toFixed(1)+'" font-size="8.6" font-weight="700" fill="#06080a">'+q.txt+'</text>';
-  if(!q.spot){var nw=q.nm.length*5+8;g+='<rect x="'+(pr-3-nw).toFixed(1)+'" y="'+(ly-6).toFixed(1)+'" width="'+nw+'" height="12" rx="2" fill="#06080a" stroke="'+q.col+'" stroke-opacity=".55"/><text x="'+(pr-7)+'" y="'+(ly+3).toFixed(1)+'" font-size="8.3" text-anchor="end" fill="'+q.col+'">'+q.nm+'</text>'}});
+  if(!q.spot){var nw=q.nm.length*4.9+8;g+='<rect x="'+(pr-3-nw).toFixed(1)+'" y="'+(ly-6).toFixed(1)+'" width="'+nw.toFixed(1)+'" height="12" rx="2" fill="#06080a" stroke="'+q.col+'" stroke-opacity=".55"/><text x="'+(pr-7)+'" y="'+(ly+3).toFixed(1)+'" font-size="8.3" text-anchor="end" fill="'+q.col+'">'+q.nm+'</text>'}});
  offT.sort(function(p,q){return p.px-q.px}).forEach(function(o,j){g+='<text x="'+(pl+5)+'" y="'+(t+11+j*11)+'" font-size="8.5" fill="'+o.col+'">'+o.txt+'</text>'});
  offB.sort(function(p,q){return q.px-p.px}).forEach(function(o,j){g+='<text x="'+(pl+5)+'" y="'+(bt-5-j*11)+'" font-size="8.5" fill="'+o.col+'">'+o.txt+'</text>'});
  var asof=fmtAsOf(d.underlying_last_trade_et).replace(/^.*, \d{4} /,'');
- return '<div class="panel">'+head+'<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+g+'</svg>'
- +'<div class="gw n">Gamma walls (OI) <span class="dim">as of '+asof+'</span> \u00b7 <span class="up">Call '+lv(d.call_wall)+'</span> \u00b7 <span style="color:#ef5a78">Put '+lv(d.put_wall)+'</span> \u00b7 <span style="color:#ff8c42">Magnet '+lv(d.magnet)+'</span> \u00b7 <span style="color:#f0d43a">Tip '+f2(d.zero_gamma)+'</span> \u00b7 <span class="dim">EM '+f2(d.em_low)+'\u2013'+f2(d.em_high)+'</span></div>'
- +'<div class="note">Candles: CNBC 1-min bars grouped to '+tf+'m, regular session 9:30\u20134:00 ET'+(c.ext?' (extended hours not drawn; the live price can include them)':'')+', loaded '+etT(c.got)+'. Levels: Cboe options snapshot, ~15 min delayed, open interest updates once a day. Red tint is below the tipping point (FAST). '+(st.zoom!=='px'?'Levels more than 4% from price are listed at the edge with an arrow.':'Levels outside the day\u2019s range are listed at the edge with an arrow.')+'</div></div>';
+ var rr=R==='1D'?'':' <span class="n '+((B[B.length-1].c>=B[0].o)?'up':'dn')+'">'+R+' '+sg((B[B.length-1].c/B[0].o-1)*100)+'%</span>';
+ var xl='';
+ if(st.px){xl+='<div class="gw n">'+(PL?'<span style="color:#6ea8ff">Prev day '+dayLbl(PL.pd.d)+' \u00b7 H '+f2(PL.pd.h)+' \u00b7 L '+f2(PL.pd.l)+' \u00b7 C '+f2(PL.pd.c)+'</span>'+(PL.pw?' \u00b7 <span style="color:#b78cff">Prev week '+dsp(PL.pw.from)+'\u2013'+dsp(PL.pw.to)+' \u00b7 H '+f2(PL.pw.h)+' \u00b7 L '+f2(PL.pw.l)+'</span>':' \u00b7 <span class="dim">prev week n/a</span>'):'<span class="dim">Prev day/week levels '+(cd&&cd.err?'unavailable (daily feed failed)':'loading\u2026')+'</span>')+'</div>'}
+ if(st.xm){xl+='<div class="gw n"><span style="color:#3cc8d8">Expiry magnets</span> <span class="dim">(largest net gamma strike per later expiry)</span> '+(EM.length?EM.map(function(e){return '<span style="color:#3cc8d8">'+dsp(e.date.replace(/-/g,''))+' '+lv(e.px)+'</span> <span class="dim">'+(e.net<0?'\u2212':'+')+'</span>'}).join(' \u00b7 '):'<span class="dim">none that sit inside the stored strike window</span>')+'</div>'}
+ var noteC=R==='1D'?'Candles: CNBC 1-min bars grouped to '+tfNow+'m, regular session 9:30\u201316:00 ET'+(c.ext?' (extended hours not drawn; the live price can include them)':'')+', loaded '+etT(c.got)+'.':R==='5D'?'Candles: CNBC 5-min bars grouped to '+tfNow+'m, regular sessions only, last 5 sessions ('+span+'), loaded '+etT(c5.got)+'.':'Candles: CNBC daily bars, '+span+' ('+B.length+' sessions'+(B[B.length-1].today?', last one built from today\u2019s intraday bars + live price':'')+'), loaded '+etT(cd.got)+'.';
+ return '<div class="panel">'+head()+'<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+g+'</svg>'
+ +'<div class="gw n">Gamma walls (OI) <span class="dim">as of '+asof+'</span>'+rr+' \u00b7 <span class="up">Call '+lv(d.call_wall)+'</span> \u00b7 <span style="color:#ef5a78">Put '+lv(d.put_wall)+'</span> \u00b7 <span style="color:#ff8c42">Magnet '+lv(d.magnet)+'</span> \u00b7 <span style="color:#f0d43a">Tip '+f2(d.zero_gamma)+'</span> \u00b7 <span class="dim">EM '+f2(d.em_low)+'\u2013'+f2(d.em_high)+'</span></div>'+xl
+ +'<div class="note">'+noteC+' Levels: Cboe options snapshot, ~15 min delayed, open interest updates once a day; the same current levels are drawn across every range. PD = prior day, PW = prior week (Mon\u2013Fri before this week), both from CNBC daily bars. Expiry magnets come from the net-gamma grid only (calls and puts are not split per expiry, so there are no per-expiry call/put walls); a peak at the edge of the stored strike window is skipped. Red tint is below the tipping point (FAST). '+(st.zoom!=='px'?'Levels more than 4% from price are listed at the edge with an arrow.':'Levels outside the range shown are listed at the edge with an arrow.')+'</div></div>';
 }
 function asofH(d){var l=LV[st.tk],L;
  if(l)L='<span><span class="ok">\u25cf</span> PX '+(l.ext?l.ext+' ':'')+'LIVE '+etT(Date.parse(fixT(l.t)))+' \u00b7 CNBC</span>';
@@ -337,13 +425,14 @@ function render(full){
  document.getElementById('dec').innerHTML=decision(d,a);
  if(full!==false||st.tab!=='grid'){var v={levels:ladder,chart:chart,strikes:strikes,profile:profile,grid:grid}[st.tab]||ladder;document.getElementById('view').innerHTML=v(d,a)}
  try{history.replaceState(null,'','#'+st.tk+':'+st.tab)}catch(e){}
- var c=CH[st.tk];if(st.tab==='chart'&&!CHL[st.tk]&&(!c||(!c.err&&Date.now()-c.got>60000)))loadChart(st.tk).then(function(){render(false)},function(){render(false)});
+ if(st.tab==='chart')chartLoads(st.tk,false).forEach(function(p){p.then(function(){render(false)},function(){render(false)})});
 }
 function setBusy(b){busy=b;var el=document.getElementById('rf');el.className='rf'+(b?' busy':'')}
 function refresh(manual){
  if(busy)return;setBusy(true);var tk=st.tk,r={};
  var jobs=[loadQuotes().then(function(){r.px=1},function(){r.px=0})];
- var c=CH[tk];if(manual||(st.tab==='chart'&&!CHL[tk]&&(!c||Date.now()-c.got>60000))){if(manual)for(var k in CH)if(k!==tk)delete CH[k];jobs.push(loadChart(tk).then(function(){r.ch=1},function(){r.ch=0}))}
+ if(manual)for(var k in CH)if(k!==tk){delete CH[k];delete CD[k];delete C5[k]}
+ if(manual||st.tab==='chart'){var cj=chartLoads(tk,manual);if(cj.length)jobs.push(Promise.all(cj).then(function(){r.ch=1},function(){r.ch=0}))}
  if(manual)jobs.push(loadOpts().then(function(n){r.op=n},function(){r.op=-1}));
  Promise.all(jobs).then(function(){setBusy(false);
   if(manual){var o=D[tk];msg='Refreshed '+etT(Date.now())+' \u00b7 price '+(r.px?'\u2713':'\u2717')+(r.ch!=null?' \u00b7 chart '+(r.ch?'\u2713':'\u2717'):'')+' \u00b7 options: '+(r.op>0?'loaded newer published snapshot':r.op===0?'no newer snapshot published (still '+fmtAsOf(o.underlying_last_trade_et).replace(/^.*, \d{4} /,'')+')':'snapshot file unavailable, using embedded');}
@@ -352,7 +441,7 @@ function refresh(manual){
 document.getElementById('seg').addEventListener('click',function(e){var t=e.target.closest('button');if(t){st.tk=t.dataset.t;render()}});
 document.getElementById('tabs').addEventListener('click',function(e){var t=e.target.closest('button');if(t){st.tab=t.dataset.p;render()}});
 document.getElementById('rf').addEventListener('click',function(){refresh(true)});
-document.getElementById('view').addEventListener('click',function(e){var t=e.target.closest('[data-z]');if(t){st.zoom=t.dataset.z;render()}var f=e.target.closest('[data-tf]');if(f){st.tf=+f.dataset.tf;render()}});
+document.getElementById('view').addEventListener('click',function(e){var t=e.target.closest('[data-z]');if(t){st.zoom=t.dataset.z;prefSave();render()}var f=e.target.closest('[data-tf]');if(f){st.tf=+f.dataset.tf;prefSave();render()}var f5=e.target.closest('[data-tf5]');if(f5){st.tf5=+f5.dataset.tf5;prefSave();render()}var rg=e.target.closest('[data-rg]');if(rg){st.rng=rg.dataset.rg;prefSave();render();return}var tg=e.target.closest('[data-tg]');if(tg){st[tg.dataset.tg]=!st[tg.dataset.tg];prefSave();render()}});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-lastQ>10000)refresh(false)});
 setInterval(function(){if(document.visibilityState==='visible')refresh(false)},15000);
 render();
