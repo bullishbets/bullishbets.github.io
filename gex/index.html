@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#06080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GEX Desk">
+<meta name="application-name" content="GEX Desk">
+<title>GEX Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{color-scheme:dark only;--bg:#06080a;--pn:#0b0f12;--pn2:#10161a;--ln:#1b2329;--tx:#d9e0e6;--dm:#6c7a85;--gr:#2fbf74;--rd:#ef5260;--am:#f0a83a;--bl:#7aa7ff;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#06080a!important;color:#d9e0e6!important}
+body{font:13px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:6px 10px 28px}
+.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 6px}
+.brand{display:flex;align-items:center;gap:8px;font:700 13px/1 var(--mono);letter-spacing:.16em}
+.brand svg{display:block}
+.brand small{font-weight:500;color:var(--dm);letter-spacing:.1em;font-size:10px}
+.seg{display:flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden;background:var(--pn)}
+.seg button{background:none;border:0;color:var(--dm);font:700 12px/1 var(--mono);padding:8px 15px;letter-spacing:.1em;cursor:pointer}
+.seg button.on{background:#1b252c;color:#fff;box-shadow:inset 0 -2px 0 var(--am)}
+.asof{font:10px/1.3 var(--mono);color:var(--dm);padding:0 2px 7px;display:flex;justify-content:space-between;gap:8px}
+.asof .live{color:var(--am)}
+.quote{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.q{background:var(--pn);padding:6px 8px 7px;min-width:0}
+.q .k{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);white-space:nowrap}
+.q .v{font:600 15.5px/1.2 var(--mono);font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.q .s{font:9.5px/1.2 var(--mono);color:var(--dm);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reg{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:6px 9px;font:700 11px/1 var(--mono);letter-spacing:.14em}
+.reg.fast{background:#1d0c0f;color:var(--rd)}.reg.slow{background:#0b1a12;color:var(--gr)}
+.reg>span:last-child{font-weight:500;letter-spacing:.04em;color:var(--dm);font-size:10px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px;box-shadow:0 0 6px currentColor}
+.up{color:var(--gr)}.dn{color:var(--rd)}.amb{color:var(--am)}.dim{color:var(--dm)}.bl{color:var(--bl)}
+.dec{margin-top:8px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);overflow:hidden}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:8px 9px;border-bottom:1px solid var(--ln);background:var(--pn2)}
+.dh .t{font:700 10px/1 var(--mono);letter-spacing:.16em;color:var(--dm)}.dh .t.dn{color:var(--rd)}.dh .t.up{color:var(--gr)}
+.stance{padding:9px 9px 2px;font:800 17px/1.15 var(--mono);letter-spacing:.03em}
+.ctx{padding:4px 9px 8px;color:#aeb9c2;font-size:12.5px}
+.ctx b{color:var(--tx);font-family:var(--mono);font-weight:600}
+.plan{border-top:1px solid var(--ln)}
+.pr{display:grid;grid-template-columns:58px 1fr;border-bottom:1px solid var(--ln)}
+.pr:last-child{border-bottom:0}
+.pr .lab{font:800 10.5px/1.2 var(--mono);letter-spacing:.1em;padding:9px 0 9px 9px}
+.pr .body{padding:8px 9px 8px 0;font-size:12.5px}
+.pr .body .main{font-weight:600;color:var(--tx)}
+.pr .body .main b{font-family:var(--mono)}
+.pr .body .sub{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin-top:4px;font:11px/1.35 var(--mono);color:#9aa6b0}
+.pr .body .sub i{font-style:normal;color:var(--dm);letter-spacing:.06em}
+.pr.lg .lab{color:var(--gr)}.pr.sh .lab{color:var(--rd)}.pr.fl .lab{color:var(--am)}
+.foot{padding:7px 9px 8px;border-top:1px solid var(--ln);font-size:10.5px;color:var(--dm);background:#090c0f}
+.tabs{display:flex;margin-top:10px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:3;padding-top:env(safe-area-inset-top)}
+.tabs button{flex:1;background:none;border:0;color:var(--dm);font:700 11px/1 var(--mono);letter-spacing:.1em;padding:11px 0 10px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--tx);border-bottom-color:var(--am)}
+.panel{margin-top:8px;border:1px solid var(--ln);border-radius:6px;background:var(--pn);overflow:hidden}
+.ph{padding:7px 9px;font:700 10px/1.2 var(--mono);letter-spacing:.14em;color:var(--dm);border-bottom:1px solid var(--ln);display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse}
+.lad td{padding:7px 9px;border-bottom:1px solid var(--ln);font-size:12px}
+.lad tr:last-child td{border-bottom:0}
+.lad td.px{font:600 13px var(--mono);font-variant-numeric:tabular-nums;width:72px}
+.lad td.d{font:11.5px var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lad tr.spot td{background:#152029;color:#fff}
+.tag{display:inline-block;font:700 9px/1 var(--mono);letter-spacing:.08em;padding:3px 5px;border-radius:3px;margin:1px 3px 1px 0;border:1px solid}
+.t-cw{color:var(--gr);border-color:#1f5a3c}.t-pw{color:var(--rd);border-color:#6a2730}.t-zg{color:var(--am);border-color:#6b4b1c}.t-mg{color:var(--bl);border-color:#2c4270}.t-cl{color:#8fd6ad;border-color:#24443a}.t-em{color:#aab4bd;border-color:#34404a}.t-hv{color:#8995a0;border-color:#28323a}.t-sp{color:#fff;border-color:#5b6a76}
+svg text{font-family:var(--mono)}.panel svg{max-width:560px;margin:0 auto}
+.grid{font:10px var(--mono);font-variant-numeric:tabular-nums}
+.grid th{position:sticky;top:0;background:var(--pn2);color:var(--dm);font-weight:600;padding:5px 2px;border-bottom:1px solid var(--ln)}
+.grid td{padding:3px 2px;text-align:right;border-bottom:1px solid #12191e;border-left:1px solid #12191e}
+.grid td:first-child{text-align:left;padding-left:7px;color:#b8c2ca;border-left:0}
+.grid tr.at td:first-child{color:#fff;font-weight:700}
+.grid tr.at td{border-top:1px solid var(--am)}
+.legend{display:flex;gap:12px;padding:6px 9px;font:10px var(--mono);color:var(--dm);border-top:1px solid var(--ln);flex-wrap:wrap}
+.legend b{display:inline-block;width:10px;height:3px;vertical-align:2px;margin-right:4px}
+.note{padding:8px 9px;font-size:11px;color:var(--dm)}
+@media (min-width:900px){.wrap{max-width:1100px;display:grid;grid-template-columns:440px 1fr;gap:0 14px;align-items:start}.left{position:sticky;top:8px}.tabs{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="left">
+<header>
+ <div class="brand"><svg width="22" height="22" viewBox="0 0 22 22"><rect x=".75" y=".75" width="20.5" height="20.5" rx="4" fill="#0b0f12" stroke="#2a343c" stroke-width="1.5"/><rect x="4" y="5" width="2.6" height="6" fill="#2fbf74"/><rect x="8.2" y="7" width="2.6" height="4" fill="#2fbf74"/><rect x="12.4" y="11" width="2.6" height="4" fill="#ef5260"/><rect x="16.2" y="11" width="2.6" height="7" fill="#ef5260"/><line x1="3" y1="11" x2="19" y2="11" stroke="#f0a83a" stroke-width="1.2"/></svg><div>GEX DESK<br><small>DEALER GAMMA MAP</small></div></div>
+ <div class="seg" id="seg"><button data-t="SPY">SPY</button><button data-t="QQQ">QQQ</button></div>
+</header>
+<div class="asof" id="asof"></div>
+<div class="quote" id="quote"></div>
+<section class="dec" id="dec"></section>
+</div>
+<div class="right">
+<nav class="tabs" id="tabs"><button data-p="levels">LEVELS</button><button data-p="strikes">BY STRIKE</button><button data-p="profile">PROFILE</button><button data-p="grid">GRID</button></nav>
+<div id="view"></div>
+</div>
+</div>
+<script>
+var D={"SPY":{"ticker":"SPY","source":"https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json","cboe_timestamp":"2026-12-15 18:18:37","underlying_last_trade_et":"2026-12-15T13:03:36","spot":693.82,"prev_close":697.43,"iv30":20.676,"net_gex":-15661867902,"net_gex_model_at_spot":-15340287954,"call_wall":700.0,"put_wall":700.0,"magnet":700.0,"call_levels":[700.0,710.0],"zero_gamma":719.28,"regime":"FAST","nearest_expiry":"2026-12-15","atm_iv":0.2569,"expected_move":11.23,"em_high":705.05,"em_low":682.59,"strikes":[669.0,670.0,671.0,672.0,673.0,674.0,675.0,676.0,677.0,678.0,679.0,680.0,681.0,682.0,683.0,684.0,685.0,686.0,687.0,688.0,689.0,690.0,691.0,692.0,693.0,694.0,695.0,696.0,697.0,698.0,699.0,700.0,701.0,702.0,703.0,704.0,705.0,706.0,707.0,708.0,709.0,710.0,711.0,712.0,713.0,714.0,715.0,716.0,717.0,718.0,719.0],"strike_gex":[[669.0,1259162,-12551327],[670.0,58058689,-749867210],[671.0,2131578,-15563312],[672.0,1581113,-21936336],[673.0,2422817,-11484430],[674.0,3036247,-16917307],[675.0,51123936,-631983001],[676.0,5263814,-18869905],[677.0,1941575,-16122634],[678.0,2574742,-94612220],[679.0,3028497,-22318315],[680.0,124501826,-1243430355],[681.0,3113654,-19944215],[682.0,2526989,-86697846],[683.0,694207,-37832911],[684.0,895330,-99015989],[685.0,67654593,-946058223],[686.0,2143661,-109165247],[687.0,6904811,-58947905],[688.0,5547639,-169719923],[689.0,5351089,-101406842],[690.0,119687675,-1344057833],[691.0,19986336,-385730953],[692.0,14926197,-503240500],[693.0,21565716,-432357394],[694.0,17432390,-270522143],[695.0,145394612,-1369658287],[696.0,43272816,-242343288],[697.0,55614547,-235607059],[698.0,187892059,-394321819],[699.0,94242756,-208160921],[700.0,480382310,-2404043559],[701.0,109925452,-131272956],[702.0,154397882,-334175888],[703.0,141576353,-119800367],[704.0,71102233,-216970625],[705.0,318361629,-553494282],[706.0,82100704,-223527972],[707.0,99581666,-67456214],[708.0,65619870,-84627500],[709.0,66230027,-80465435],[710.0,346467507,-761590456],[711.0,51735152,-51672620],[712.0,55714964,-101209281],[713.0,37894625,-35075242],[714.0,36192299,-47443594],[715.0,202099836,-522993171],[716.0,44191782,-135859026],[717.0,32895862,-45267054],[718.0,29659792,-67016419],[719.0,31062311,-19074639]],"expiries":[{"date":"2026-12-15","atm_iv":0.2569,"share":0.0965},{"date":"2026-12-16","atm_iv":0.2612,"share":0.0547},{"date":"2026-12-17","atm_iv":0.2578,"share":0.0144},{"date":"2026-12-18","atm_iv":0.2532,"share":0.25},{"date":"2026-12-21","atm_iv":0.2161,"share":0.011},{"date":"2026-12-22","atm_iv":0.2199,"share":0.0043}],"grid":[[-327246,-915211,-117891,-1051636,-1327326,-187741],[-1634210,-20249029,-2782412,-271296357,816431,-2420073],[-749229,-1725096,-495009,-5214953,-1101412,-753851],[-945731,-1009756,-367972,-1716142,-840115,-26958],[-337933,-1190275,-495346,-746823,-1032814,-301540],[-629268,-3182926,-490629,-1135734,-2274213,-128145],[-9313956,-9805837,-10166876,-155104557,2659755,-2920955],[-1042682,-5245762,-4191670,-3862306,-350449,-43469],[-1876636,-1660060,-584595,-5212931,-620025,-6402],[-2943773,-2470570,-42606866,-13335745,-2677759,-73074],[-1975224,-2237868,-623299,-6034513,-1170298,-116207],[-17675779,-155186777,-14671496,-442756635,-223363,-6692183],[-5742937,-2504171,-656418,-4688028,-682028,-895378],[-3651555,-5623553,-846181,-26811815,-1093902,-37067],[-6478977,-7340947,-1763462,-10571770,-482830,-45635],[-5685363,-5485781,-580744,-36313608,-278001,-23395],[-63414447,-67362440,-14992773,-378545157,-5797815,-2686231],[-11745053,-8144284,-2204749,-8807827,-4357893,-56948],[-9178687,-21928104,-1883279,-7508469,-886906,-2616430],[-28888948,-17698645,-3368211,-90385120,-1425144,-370667],[-40353257,-34247354,-1496196,-9543192,-1952502,-111393],[-272129733,-74834853,-9465882,-362036210,-8015947,-4854202],[-174966840,-153854878,-3192746,-17628747,-9757313,498379],[-216242625,-132890750,-9069605,-84216107,-2771533,-441913],[-315716942,-19742225,-3550753,-45108004,-3051796,-774262],[-128385312,-21665748,-3979042,-20480768,-2849325,336248],[-244672716,-85190577,-21858110,-497997097,19122681,26187],[-88610441,-18266295,-537949,-74488111,-4393804,-368405],[-75440919,-24814977,201893,-49880948,3194623,2061488],[-28298769,-10609222,-5106930,-100128713,-1497737,-485430],[-103806119,-4946195,2316190,2685365,121406,-104461],[-59909282,-70848879,8816299,-772041880,38258216,-3126700],[1875577,696084,9057329,-16199367,-1691928,-795635],[10317069,5438220,-3450095,-172058401,702439,-1262435],[17856732,1323283,2994318,6925511,-1263157,120924],[-1742618,2187997,-2270988,-132818542,-520860,-2228048],[4457251,20387524,-21881313,5287450,15836547,-1213238],[2057926,-4287514,-1034932,-153360109,159580,-1050337],[1578706,4198025,-2724020,32116161,33408,1287419],[934659,1906674,-837901,-18289257,870106,-369127],[1563542,8626441,-11998743,-4880486,-2925962,-172047],[3873715,14237815,15891906,-179133815,8645600,1090821],[925658,887098,-715725,8168016,1629589,-1396068],[901155,4869029,1915195,-59793508,3732235,1135638],[388912,764104,837323,2568677,6198810,1442185],[186104,3407059,-252246,-11885425,1246501,1183873],[359884,11449482,3777678,-20656570,5041798,1929925],[0,2139858,-447015,-11039630,1025208,1506161],[0,1076476,719769,-12720967,2906947,1614088],[0,669127,-9772429,-26434793,1548860,173058],[0,2648731,748363,9738250,-351460,619351]],"profile":[[653.93,-12075156289],[655.66,-12288652109],[657.39,-12505152463],[659.13,-12725332360],[660.86,-12950092068],[662.6,-13180381167],[664.33,-13416997541],[666.07,-13660440302],[667.8,-13910813656],[669.54,-14167602261],[671.27,-14429050050],[673.01,-14691122099],[674.74,-14946538292],[676.47,-15184605715],[678.21,-15392347212],[679.94,-15557606570],[681.68,-15675445039],[683.41,-15756474744],[685.15,-15827348769],[686.88,-15910426780],[688.62,-15988036253],[690.35,-15984261326],[692.09,-15793363934],[693.82,-15340287954],[695.55,-14622425493],[697.29,-13697540491],[699.02,-12637204213],[700.76,-11495606556],[702.49,-10311704423],[704.23,-9118359036],[705.96,-7939082731],[707.7,-6783648271],[709.43,-5653927838],[711.17,-4553158642],[712.9,-3488952204],[714.63,-2470091080],[716.37,-1502438402],[718.1,-587253045],[719.84,278148194],[721.57,1098731157],[723.31,1880127391],[725.04,2627467852],[726.78,3344704397],[728.51,4034338637],[730.25,4697460383],[731.98,5333996160],[733.71,5943070191]]},"QQQ":{"ticker":"QQQ","source":"https://cdn-api.cboe.com/api/global/delayed_quotes/options/QQQ.json","cboe_timestamp":"2026-12-15 18:18:28","underlying_last_trade_et":"2026-12-15T13:03:27","spot":633.66,"prev_close":631.8,"iv30":27.543,"net_gex":-7396059702,"net_gex_model_at_spot":-7134932969,"call_wall":650.0,"put_wall":630.0,"magnet":630.0,"call_levels":[650.0,680.0],"zero_gamma":654.7,"regime":"FAST","nearest_expiry":"2026-12-15","atm_iv":0.3185,"expected_move":12.71,"em_high":646.37,"em_low":620.95,"strikes":[609.0,610.0,611.0,612.0,613.0,614.0,615.0,616.0,617.0,618.0,619.0,620.0,621.0,622.0,623.0,624.0,625.0,626.0,627.0,628.0,629.0,630.0,631.0,632.0,633.0,634.0,635.0,636.0,637.0,638.0,639.0,640.0,641.0,642.0,643.0,644.0,645.0,646.0,647.0,648.0,649.0,650.0,651.0,652.0,653.0,654.0,655.0,656.0,657.0,658.0,659.0],"strike_gex":[[609.0,97370,-7493099],[610.0,65901093,-550436041],[611.0,372736,-5383085],[612.0,246376,-7152204],[613.0,98012,-5037211],[614.0,305119,-14419124],[615.0,54588367,-310308715],[616.0,706282,-27416448],[617.0,1338363,-32203268],[618.0,4755341,-14905411],[619.0,1387670,-19004901],[620.0,89851497,-794564604],[621.0,3122539,-17251240],[622.0,2698971,-31208169],[623.0,2605134,-41695841],[624.0,3701980,-34310873],[625.0,50193154,-680334958],[626.0,4742091,-25638174],[627.0,3627578,-39091229],[628.0,5213923,-54412620],[629.0,11728826,-47257043],[630.0,143613485,-1179075861],[631.0,13845947,-67086636],[632.0,33595877,-162502265],[633.0,54306737,-98084727],[634.0,53854139,-219925599],[635.0,171431980,-906503830],[636.0,136711471,-87903538],[637.0,94372427,-70164445],[638.0,68611989,-184625770],[639.0,96074974,-57568245],[640.0,270398938,-923485286],[641.0,39986870,-42520814],[642.0,56312556,-40252038],[643.0,37414782,-24868892],[644.0,35086218,-23052152],[645.0,236034903,-451871813],[646.0,67093702,-53262652],[647.0,29981671,-20246978],[648.0,30765207,-19347964],[649.0,18794984,-13158376],[650.0,486228902,-940559172],[651.0,37877218,-14414266],[652.0,29876511,-18126725],[653.0,22721978,-12127661],[654.0,16019723,-14869515],[655.0,230779503,-301731138],[656.0,16924118,-7847766],[657.0,37795347,-14242333],[658.0,24644761,-17205707],[659.0,29833428,-8667881]],"expiries":[{"date":"2026-12-15","atm_iv":0.3185,"share":0.096},{"date":"2026-12-16","atm_iv":0.3388,"share":0.0265},{"date":"2026-12-17","atm_iv":0.3477,"share":0.0136},{"date":"2026-12-18","atm_iv":0.3502,"share":0.263},{"date":"2026-12-21","atm_iv":0.2888,"share":0.0074},{"date":"2026-12-22","atm_iv":0.2962,"share":0.0042}],"grid":[[-2690780,-349487,-110781,-3394372,-20558,-26420],[-4138719,-4410230,-6329560,-214809488,-3426293,-720697],[-966310,-2842155,-64244,-586026,-66814,-8030],[-872715,-3350043,-1085322,-1008711,-124593,-4136],[-859183,-1314432,-368761,-650792,-106003,-323469],[-3733701,-3520370,-601725,-5761643,-32042,-130094],[-5324543,-10666512,-10223830,-95334883,-4078450,-5178147],[-3618061,-17150136,-625415,-3250867,-665688,-45292],[-1692829,-3336512,-6555056,-18128894,-243967,-300622],[-4176101,-2151210,-518168,-1183696,-149046,-57699],[-1723747,-10221220,-457738,-3838539,-452438,-232644],[-24435848,-15939579,-4724343,-291469604,-5692500,-595582],[-4690173,-757678,-113310,-4914184,-2333262,-524030],[-7308558,-8665712,-882191,-9789340,-668178,-97008],[-5562406,-16667142,-491467,-9569947,-5782,-293716],[-7673143,-4300333,-1637861,-6032752,-631559,-590362],[-51814070,-12193832,-11306422,-257353109,-7119038,-800601],[-12059884,-2742094,-1446333,-4474032,-499939,-39269],[-13517500,-8172800,-970245,-9181070,-509977,-592852],[-27957784,-5850299,-1356392,-10975927,-1555468,-75045],[-12795799,-11221138,-6796212,-2286283,-1008229,-425014],[-261705319,-20766873,-4242995,-349980349,-4117559,-1743100],[-36552828,-3500736,-1596383,-9884261,-642842,-109857],[-90767375,-10929832,-2860745,-21294517,-1316360,-276570],[-34631049,-11327020,-2362894,12746612,-3082989,114957],[-41194216,-6638413,-1156071,-112912804,-816903,-55732],[-230660210,-18973140,-5848693,-283585380,-4545905,-285043],[23453557,-3820470,502509,31162877,-669463,60992],[37869348,-4411595,-3694713,-3661667,-2655646,52238],[-106307035,-2640870,564223,-5277163,135033,46898],[56651643,-11137942,-524552,-3243961,-54005,-396104],[15773106,-1332621,-3515753,-366429543,-6389066,-663761],[5531408,3947914,177755,-12884696,104236,666371],[8306990,-1883674,14315892,-3516516,294398,-36659],[10464745,-335032,4517879,1608349,-276089,380846],[2652715,4244641,4089974,918810,-125436,261312],[12901119,6691535,-3113385,-146306835,-411081,-388516],[3169116,1672833,881829,7382358,197068,-124312],[968800,5821711,-669904,2782849,609274,328849],[1370806,-506765,2521015,4770599,565508,483075],[467696,635694,1276287,1283274,83999,96968],[1726638,21580684,-335996,-68764649,3012642,-2300256],[382814,-531097,-159205,22361770,496606,116322],[395422,4085597,881829,2900135,371170,1106482],[224051,1122905,1490140,7073987,-12166,43204],[241236,1692348,625054,-4575899,158121,574903],[324352,4197261,4038217,-58850394,-1080825,1365105],[109416,1164744,1918125,6311893,908450,145031],[57298,2333141,601364,6537309,61433,41196],[0,780444,1381768,-6963327,-18711,133547],[0,379240,6764331,1060267,-82152,98855]],"profile":[[597.22,-8117597693],[598.81,-8207644106],[600.39,-8295991494],[601.98,-8381528697],[603.56,-8463042567],[605.15,-8539358090],[606.73,-8609449472],[608.31,-8672447210],[609.9,-8727488305],[611.48,-8773432860],[613.07,-8808568582],[614.65,-8830469899],[616.23,-8836133938],[617.82,-8822460899],[619.4,-8787151027],[620.99,-8729915965],[622.57,-8653152957],[624.16,-8560383727],[625.74,-8451615387],[627.32,-8318047941],[628.91,-8140906271],[630.49,-7896501769],[632.08,-7564435675],[633.66,-7134932969],[635.24,-6614044036],[636.83,-6025128176],[638.41,-5403141078],[640.0,-4782291835],[641.58,-4184624250],[643.16,-3616848792],[644.75,-3075280405],[646.33,-2553160993],[647.92,-2045405838],[649.5,-1549662838],[651.09,-1065250769],[652.67,-591834069],[654.25,-128709394],[655.84,325301958],[657.42,771654925],[659.01,1211805831],[660.59,1646967494],[662.17,2077926562],[663.76,2504926598],[665.34,2927615486],[666.93,3345059845],[668.51,3755828760],[670.1,4158137976]]}};
+var st={tk:'SPY',tab:'levels'};
+(function(){var h=decodeURIComponent(location.hash.replace('#','')).split(':');if(D[h[0]])st.tk=h[0];if(h[1])st.tab=h[1];})();
+function f2(x){return Number(x).toFixed(2)}
+function lv(x){return Math.abs(x-Math.round(x))<1e-9?Math.round(x).toFixed(0):Number(x).toFixed(2)}
+function sg(x,dp){return (x>=0?'+':'\u2212')+Math.abs(x).toFixed(dp==null?2:dp)}
+function bn(x){return (x<0?'\u2212':'+')+'$'+Math.abs(x/1e9).toFixed(2)+'B'}
+function mm(x){var a=Math.abs(x),s=x<0?'\u2212':'';if(a>=1e9)return s+(a/1e9).toFixed(1)+'B';if(a>=1e6)return s+(a/1e6).toFixed(0)+'M';if(a>=1e3)return s+(a/1e3).toFixed(0)+'K';return s+a.toFixed(0)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function fmtAsOf(iso){var p=iso.split('T'),d=p[0].split('-'),t=p[1].split(':');var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d[1]-1];var h=+t[0],ap=h>=12?'PM':'AM';h=h%12||12;return mo+' '+(+d[2])+', '+d[0]+' '+h+':'+t[1]+' '+ap+' ET'}
+var NM={cw:'CEILING',pw:'FLOOR',mg:'MAGNET',zg:'TIPPING',cl:'CALL LVL',emh:'EM HIGH',eml:'EM LOW',hv:'HEAVY STRIKE'};
+var TC={cw:'t-cw',pw:'t-pw',mg:'t-mg',zg:'t-zg',cl:'t-cl',emh:'t-em',eml:'t-em',hv:'t-hv'};
+function levels(d){
+ var m={};
+ function add(px,kind,struct){var k=(Math.round(px*100)/100).toFixed(2);if(!m[k])m[k]={px:+k,kinds:[],struct:false};if(m[k].kinds.indexOf(kind)<0)m[k].kinds.push(kind);if(struct)m[k].struct=true}
+ add(d.call_wall,'cw',1);d.call_levels.forEach(function(c){if(Math.abs(c-d.call_wall)>1e-9)add(c,'cl',1)});
+ add(d.put_wall,'pw',1);add(d.magnet,'mg',1);add(d.zero_gamma,'zg',1);
+ add(d.em_high,'emh',0);add(d.em_low,'eml',0);
+ d.strike_gex.filter(function(r){return r[0]>=d.em_low&&r[0]<=d.em_high}).map(function(r){return [r[0],Math.abs(r[1])+Math.abs(r[2])]}).sort(function(a,b){return b[1]-a[1]}).slice(0,4).forEach(function(h){add(h[0],'hv',0)});
+ var out=Object.keys(m).map(function(k){var l=m[k];if(l.struct)l.kinds=l.kinds.filter(function(x){return x!=='hv'});return l});
+ out.sort(function(a,b){return b.px-a.px});return out;
+}
+function lname(l){var o=['cw','cl','pw','mg','zg','emh','eml','hv'];var ks=l.kinds.slice().sort(function(a,b){return o.indexOf(a)-o.indexOf(b)});
+ var w={cw:'ceiling',cl:'call level',pw:'floor',mg:'magnet',zg:'tipping point',emh:'expected-move high',eml:'expected-move low',hv:'heavy gamma strike'};
+ var n=ks.map(function(k){return w[k]});if(n.length>1){var last=n.pop();return n.join(', ')+' and '+last}return n[0]}
+function analyze(d){
+ var s=d.spot,fast=d.net_gex<0||s<d.zero_gamma,L=levels(d);
+ var above=L.filter(function(l){return l.px>s+0.005}).sort(function(a,b){return a.px-b.px});
+ var below=L.filter(function(l){return l.px<s-0.005}).sort(function(a,b){return b.px-a.px});
+ function pick(arr,up){var c=arr.filter(function(l){return l.struct&&(up?l.px<=d.em_high:l.px>=d.em_low)&&l.kinds.indexOf('zg')<0});if(c.length)return c[0];c=arr.filter(function(l){return l.kinds.indexOf('hv')>=0});if(c.length)return c[0];return arr[0]||null}
+ function tgts(arr,trig){var i=arr.indexOf(trig);return arr.slice(i+1,i+3)}
+ var r={fast:fast,L:L,above:above,below:below};
+ var same=Math.abs(d.call_wall-d.put_wall)<1e-9&&Math.abs(d.put_wall-d.magnet)<1e-9;
+ var ctx=[];
+ if(same)ctx.push('Ceiling, floor and magnet are all the same strike, <b>'+lv(d.call_wall)+'</b>: one big level, not three. Price is '+(s<d.call_wall?'<b>'+f2(d.call_wall-s)+'</b> below it, so it is overhead until reclaimed.':'<b>'+f2(s-d.call_wall)+'</b> above it, so it is support until lost.'));
+ else{
+  if(Math.abs(d.put_wall-d.magnet)<1e-9)ctx.push('Floor and magnet are the same strike, <b>'+lv(d.put_wall)+'</b>.');
+  else if(Math.abs(d.call_wall-d.magnet)<1e-9)ctx.push('Ceiling and magnet are the same strike, <b>'+lv(d.call_wall)+'</b>.');
+  ctx.push('Price <b>'+f2(s)+'</b> sits between floor <b>'+lv(d.put_wall)+'</b> ('+sg(d.put_wall-s)+') and ceiling <b>'+lv(d.call_wall)+'</b> ('+sg(d.call_wall-s)+').');
+  if(s<d.put_wall)ctx[ctx.length-1]='Price <b>'+f2(s)+'</b> is under the floor <b>'+lv(d.put_wall)+'</b>; the floor is now overhead.';
+  if(s>d.call_wall)ctx[ctx.length-1]='Price <b>'+f2(s)+'</b> is above the ceiling <b>'+lv(d.call_wall)+'</b>; the ceiling is now support.';
+ }
+ if(s<d.zero_gamma)ctx.push('Tipping point <b>'+f2(d.zero_gamma)+'</b> is '+f2(d.zero_gamma-s)+' above price, so the tape stays fast below it.');
+ else ctx.push('Price is '+f2(s-d.zero_gamma)+' above the tipping point <b>'+f2(d.zero_gamma)+'</b>.');
+ r.ctx=ctx;
+ var near=L.filter(function(l){return Math.abs(l.px-s)/s<0.0012})[0];
+ if(fast){
+  r.stance='WAIT FOR A BREAK';
+  r.why=(d.net_gex<0?'Net gamma is negative':'Price is below the tipping point')+': dealer hedging tends to extend moves. Trade breaks that hold, don\u2019t fade levels.';
+  if(near)r.why+=' Price is sitting on '+lv(near.px)+' right now, so watch how it reacts there first.';
+  var lt=pick(above,true),stt=pick(below,false);
+  r.long=lt?{main:'Break and hold above <b>'+lv(lt.px)+'</b> ('+lname(lt)+', '+sg(lt.px-s)+')',stop:'back below '+lv(lt.px),tg:tgts(above,lt)}:null;
+  r.short=stt?{main:'Break and hold below <b>'+lv(stt.px)+'</b> ('+lname(stt)+', '+sg(stt.px-s)+')',stop:'back above '+lv(stt.px),tg:tgts(below,stt)}:null;
+  r.flip='Reclaim of the tipping point <b>'+f2(d.zero_gamma)+'</b> ('+sg(d.zero_gamma-s)+') would flip the regime to SLOW. That is a regime change, not an automatic buy.';
+ }else{
+  r.stance='FADE THE EDGES';
+  r.why='Positive gamma above the tipping point: dealer hedging tends to stall moves. Fade the ceiling, buy near the floor, only after price reacts there.';
+  if(near)r.why+=' Price is sitting on '+lv(near.px)+' right now, so watch how it reacts there first.';
+  var fl=d.put_wall<s?L.filter(function(l){return Math.abs(l.px-d.put_wall)<1e-9})[0]:pick(below,false);
+  var ce=d.call_wall>s?L.filter(function(l){return Math.abs(l.px-d.call_wall)<1e-9})[0]:pick(above,true);
+  r.long=fl?{main:'Dip into <b>'+lv(fl.px)+'</b> ('+lname(fl)+', '+sg(fl.px-s)+') and it holds',stop:'back below '+lv(fl.px),tg:above.slice(0,2)}:null;
+  r.short=ce?{main:'Rejection at <b>'+lv(ce.px)+'</b> ('+lname(ce)+', '+sg(ce.px-s)+')',stop:'back above '+lv(ce.px),tg:below.slice(0,2)}:null;
+  r.brk='If a wall breaks and holds instead, flip to trading the break in that direction.';
+  r.flip='Loss of the tipping point <b>'+f2(d.zero_gamma)+'</b> ('+sg(d.zero_gamma-s)+') flips the regime to FAST: moves start to extend, so stop fading.';
+ }
+ return r;
+}
+function tgtTxt(tg,d){if(!tg||!tg.length)return 'next level / EM edge';return tg.map(function(l){return lv(l.px)+' '+lname(l).replace('expected-move','EM')}).join(' \u2192 ')}
+function quote(d,a){
+ var s=d.spot,ch=s-d.prev_close;
+ function c(k,v,sub,cls){return '<div class="q"><div class="k">'+k+'</div><div class="v '+(cls||'')+'">'+v+'</div><div class="s">'+sub+'</div></div>'}
+ return c('Price',f2(s),'<span class="'+(ch>=0?'up':'dn')+'">'+sg(ch)+' '+sg(ch/d.prev_close*100)+'%</span>')
+  +c('Net gamma',bn(d.net_gex),'per 1% move',d.net_gex<0?'dn':'up')
+  +c('Ceiling',lv(d.call_wall),'call wall '+sg(d.call_wall-s),'up')
+  +c('Tipping pt',f2(d.zero_gamma),'zero gamma '+sg(d.zero_gamma-s),'amb')
+  +c('Floor',lv(d.put_wall),'put wall '+sg(d.put_wall-s),'dn')
+  +c('Exp. move','\u00b1'+f2(d.expected_move),f2(d.em_low)+'\u2013'+f2(d.em_high))
+  +'<div class="reg '+(a.fast?'fast':'slow')+'"><span><span class="dot"></span>'+(a.fast?'FAST':'SLOW')+'</span><span>'+(a.fast?'moves tend to extend':'moves tend to stall')+'</span></div>';
+}
+function decision(d,a){
+ function row(cls,lab,o){if(!o)return '';return '<div class="pr '+cls+'"><div class="lab">'+lab+'</div><div class="body"><div class="main">'+o.main+'</div><div class="sub"><i>STOP</i><span>'+o.stop+'</span><i>TARGET</i><span>'+tgtTxt(o.tg,d)+'</span></div></div></div>'}
+ return '<div class="dh"><span class="t">DECISION \u00b7 '+d.ticker+'</span><span class="t '+(a.fast?'dn':'up')+'"><span class="dot"></span>'+(a.fast?'FAST':'SLOW')+'</span></div>'
+ +'<div class="stance '+(a.fast?'amb':'up')+'">'+a.stance+'</div>'
+ +'<div class="ctx">'+a.why+'</div>'
+ +'<div class="ctx" style="padding-top:0">'+a.ctx.join(' ')+'</div>'
+ +'<div class="plan">'+row('lg',a.fast?'LONG<br>IF':'BUY<br>IF',a.long)+row('sh',a.fast?'SHORT<br>IF':'FADE<br>IF',a.short)
+ +'<div class="pr fl"><div class="lab">REGIME</div><div class="body"><div class="main" style="font-weight:500">'+a.flip+(a.brk?' '+a.brk:'')+'</div></div></div></div>'
+ +'<div class="foot">The map names the levels and whether moves stall or extend; it does not pick the entry. Price still has to react at the level. Data is ~15 min delayed and open interest updates once a day, so confirm on the chart.</div>';
+}
+function ladder(d,a){
+ var s=d.spot,rows=a.L.slice(),h='',ins=false;
+ rows.forEach(function(l){
+  if(!ins&&l.px<s){h+=spotRow(s);ins=true}
+  var dd=l.px-s;h+='<tr><td class="px">'+lv(l.px)+'</td><td>'+l.kinds.map(function(k){return '<span class="tag '+TC[k]+'">'+NM[k]+'</span>'}).join('')+'</td><td class="d '+(dd>=0?'up':'dn')+'">'+sg(dd)+'<br><span class="dim">'+sg(dd/s*100)+'%</span></td></tr>'});
+ if(!ins)h+=spotRow(s);
+ function spotRow(s){return '<tr class="spot"><td class="px">'+f2(s)+'</td><td><span class="tag t-sp">PRICE</span></td><td class="d dim">spot</td></tr>'}
+ return '<div class="panel"><div class="ph"><span>LEVEL LADDER</span><span>DIST FROM SPOT</span></div><table class="lad">'+h+'</table><div class="note">Heavy strike = one of the largest gross-gamma strikes inside the expected move. Magnet = strike with the most total gamma.</div></div>';
+}
+function strikes(d){
+ var rows=d.strike_gex.slice().sort(function(a,b){return b[0]-a[0]});var W=360,rh=11,lw=34,H=rows.length*rh+20,mid=lw+(W-lw)/2,half=(W-lw)/2-4;
+ var mx=0;rows.forEach(function(r){mx=Math.max(mx,Math.abs(r[1]),Math.abs(r[2]))});
+ var g='';var key={};key[lv(d.call_wall)]='#2fbf74';key[lv(d.put_wall)]='#ef5260';
+ rows.forEach(function(r,i){var y=10+i*rh,cw=Math.abs(r[1])/mx*half,pw=Math.abs(r[2])/mx*half,k=lv(r[0]);
+  if(Math.abs(r[0]%5)<1e-9||key[k])g+='<text x="'+(lw-4)+'" y="'+(y+8)+'" text-anchor="end" font-size="8.5" fill="'+(key[k]||'#6c7a85')+'">'+k+'</text>';
+  g+='<rect x="'+(mid-pw)+'" y="'+(y+1.5)+'" width="'+pw+'" height="'+(rh-3)+'" fill="#ef5260" opacity=".85"/>';
+  g+='<rect x="'+mid+'" y="'+(y+1.5)+'" width="'+cw+'" height="'+(rh-3)+'" fill="#2fbf74" opacity=".85"/>';});
+ function ypx(p){for(var i=0;i<rows.length-1;i++){if(p<=rows[i][0]&&p>=rows[i+1][0]){var f=(rows[i][0]-p)/(rows[i][0]-rows[i+1][0]);return 10+(i+f)*rh+rh/2}}return null}
+ function hl(p,col,lab,dash){var y=ypx(p);if(y==null)return '';return '<line x1="'+lw+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="1" '+(dash?'stroke-dasharray="3 3"':'')+'/><text x="'+(W-2)+'" y="'+(y-2)+'" text-anchor="end" font-size="8.5" fill="'+col+'">'+lab+'</text>'}
+ g+='<line x1="'+mid+'" x2="'+mid+'" y1="6" y2="'+(H-6)+'" stroke="#2a343c"/>';
+ g+=hl(d.spot,'#ffffff','PRICE '+f2(d.spot),false)+hl(d.zero_gamma,'#f0a83a','TIPPING '+f2(d.zero_gamma),true)+hl(d.em_high,'#8995a0','EM HIGH',true)+hl(d.em_low,'#8995a0','EM LOW',true);
+ return '<div class="panel"><div class="ph"><span>GAMMA BY STRIKE</span><span>MAX '+mm(mx)+'</span></div><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+g+'</svg><div class="legend"><span><b style="background:#ef5260"></b>PUT GAMMA</span><span><b style="background:#2fbf74"></b>CALL GAMMA</span><span><b style="background:#fff"></b>PRICE</span><span><b style="background:#f0a83a"></b>TIPPING</span></div><div class="note">Dollar gamma per 1% move at each strike, all expiries. Largest call bar near/above price = ceiling; largest put bar = floor.</div></div>';
+}
+function profile(d){
+ var P=d.profile,W=360,H=220,l=8,r=8,t=14,b=24;
+ var x0=P[0][0],x1=P[P.length-1][0],mn=0,mx=0;P.forEach(function(p){mn=Math.min(mn,p[1]);mx=Math.max(mx,p[1])});
+ function X(v){return l+(v-x0)/(x1-x0)*(W-l-r)}function Y(v){return t+(mx-v)/(mx-mn)*(H-t-b)}
+ var pts=P.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)}).join(' ');
+ var z=Y(0),g='';
+ g+='<defs><clipPath id="ca"><rect x="0" y="0" width="'+W+'" height="'+z+'"/></clipPath><clipPath id="cb"><rect x="0" y="'+z+'" width="'+W+'" height="'+(H-z)+'"/></clipPath></defs>';
+ var area='M'+X(x0)+','+z+' L'+pts.split(' ').join(' L')+' L'+X(x1)+','+z+' Z';
+ g+='<path d="'+area+'" fill="#2fbf74" opacity=".18" clip-path="url(#ca)"/><path d="'+area+'" fill="#ef5260" opacity=".18" clip-path="url(#cb)"/>';
+ g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+z+'" y2="'+z+'" stroke="#3a4650"/>';
+ g+='<polyline points="'+pts+'" fill="none" stroke="#d9e0e6" stroke-width="1.6"/>';
+ function vl(v,col,lab,yy,dash){if(v<x0||v>x1)return '';var x=X(v);var anc=x>W*0.75?'end':'start';var tx=anc==='end'?x-3:x+3;return '<line x1="'+x+'" x2="'+x+'" y1="'+t+'" y2="'+(H-b)+'" stroke="'+col+'" '+(dash?'stroke-dasharray="3 3"':'')+'/><text x="'+tx+'" y="'+yy+'" text-anchor="'+anc+'" font-size="9" fill="'+col+'">'+lab+'</text>'}
+ g+=vl(d.em_low,'#56626c','EM',H-b-4,true)+vl(d.em_high,'#56626c','EM',H-b-4,true);
+ g+=vl(d.spot,'#ffffff','PRICE '+f2(d.spot),t+9,false)+vl(d.zero_gamma,'#f0a83a','TIP '+f2(d.zero_gamma),t+21,true);
+ for(var i=0;i<5;i++){var v=x0+(x1-x0)*i/4;g+='<text x="'+X(v)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'" font-size="9" fill="#6c7a85">'+v.toFixed(0)+'</text>'}
+ g+='<text x="'+(l+2)+'" y="'+(Y(mx)+9)+'" font-size="9" fill="#2fbf74">'+mm(mx)+'</text><text x="'+(l+2)+'" y="'+(Y(mn)-3)+'" font-size="9" fill="#ef5260">'+mm(mn)+'</text>';
+ var here=d.net_gex_model_at_spot;
+ return '<div class="panel"><div class="ph"><span>GAMMA PROFILE ACROSS PRICE</span><span class="'+(here<0?'dn':'up')+'">AT SPOT '+bn(here)+'</span></div><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+g+'</svg><div class="note">Modeled total dealer gamma if price moved to each level. Where the line crosses zero is the tipping point: below it (red) moves tend to extend, above it (green) they tend to stall.</div></div>';
+}
+function grid(d){
+ var E=d.expiries,S=d.strikes,G=d.grid,mx=0;G.forEach(function(r){r.forEach(function(v){mx=Math.max(mx,Math.abs(v))})});
+ var h='<tr><th style="text-align:left;padding-left:7px">STRIKE</th>'+E.map(function(e){return '<th>'+e.date.slice(5).replace('-','/')+'</th>'}).join('')+'</tr>';
+ var idx=S.map(function(s,i){return i}).sort(function(a,b){return S[b]-S[a]});var marked=false;
+ idx.forEach(function(i){var at=!marked&&S[i]<d.spot;if(at)marked=true;
+  h+='<tr'+(at?' class="at"':'')+'><td>'+lv(S[i])+'</td>'+G[i].map(function(v){var a=Math.min(1,Math.sqrt(Math.abs(v)/mx));var bg=v>=0?'rgba(47,191,116,'+(a*0.75).toFixed(3)+')':'rgba(239,82,96,'+(a*0.75).toFixed(3)+')';return '<td style="background:'+bg+';color:'+(a>0.45?'#fff':'#8e9aa4')+'">'+mm(v)+'</td>'}).join('')+'</tr>'});
+ return '<div class="panel"><div class="ph"><span>STRIKE \u00d7 EXPIRY</span><span>NET $ GAMMA / 1%</span></div><div style="max-height:70vh;overflow:auto"><table class="grid">'+h+'</table></div><div class="legend"><span><b style="background:#2fbf74"></b>NET LONG GAMMA</span><span><b style="background:#ef5260"></b>NET SHORT GAMMA</span><span><b style="background:#f0a83a"></b>PRICE LINE</span></div><div class="note">Expiry share of total gamma: '+E.map(function(e){return e.date.slice(5).replace('-','/')+' '+(e.share*100).toFixed(0)+'%'}).join(' \u00b7 ')+'</div></div>';
+}
+function render(){
+ var d=D[st.tk],a=analyze(d);
+ document.querySelectorAll('#seg button').forEach(function(b){b.className=b.dataset.t===st.tk?'on':''});
+ document.querySelectorAll('#tabs button').forEach(function(b){b.className=b.dataset.p===st.tab?'on':''});
+ document.getElementById('asof').innerHTML='<span><span class="live">\u25cf</span> '+fmtAsOf(d.underlying_last_trade_et)+'</span><span>CBOE \u00b7 ~15M DELAY</span>';
+ document.getElementById('quote').innerHTML=quote(d,a);
+ document.getElementById('dec').innerHTML=decision(d,a);
+ var v={levels:ladder,strikes:strikes,profile:profile,grid:grid}[st.tab]||ladder;
+ document.getElementById('view').innerHTML=v(d,a);
+ try{history.replaceState(null,'','#'+st.tk+':'+st.tab)}catch(e){}
+}
+document.getElementById('seg').addEventListener('click',function(e){var t=e.target.closest('button');if(t){st.tk=t.dataset.t;render()}});
+document.getElementById('tabs').addEventListener('click',function(e){var t=e.target.closest('button');if(t){st.tab=t.dataset.p;render()}});
+render();
+</script>
+</body>
+</html>
