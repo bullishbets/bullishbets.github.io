@@ -299,6 +299,45 @@ header,.hr{min-width:0}
 .tp-ts{padding:4px 9px 8px;font:9.5px/1.35 var(--mono);color:var(--dm)}
 .tabs button[data-p="plans"]{white-space:normal;line-height:1.15;padding-top:3px;padding-bottom:3px}
 @media (max-width:374px){.right>.tabs button{font-size:9.5px;letter-spacing:0}}
+
+/* Morning trade plan (Dec 18) */
+.mp-wrap{margin-bottom:8px}
+.mp-disc{border-bottom:1px solid var(--ln)}
+.mp-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.mp-card{min-width:0;border-top:1px solid var(--ln);padding-bottom:6px}
+.mp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 9px 5px}
+.mp-h b{font:800 15px/1 var(--mono);color:#fff;letter-spacing:.06em}
+.mp-rg{font:800 9.5px/1 var(--mono);letter-spacing:.06em;border:1px solid var(--ln);border-radius:4px;padding:4px 6px}
+.mp-ts{padding:2px 9px 6px;font:10px/1.4 var(--mono);color:#b9c3cb;display:flex;flex-direction:column;gap:2px}
+.mp-ts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px}
+.mp-ts i,.mp-line i{font-style:normal;font-weight:800;font-size:8.5px;letter-spacing:.08em;color:var(--dm);line-height:1.6}
+.mp-ts .mp-honest{display:block;color:var(--am);margin-top:2px}
+.mp-reg{margin:2px 9px 7px;padding:6px 8px;border:1px solid var(--ln);border-radius:5px;background:#0d1216;font-size:11.5px;line-height:1.4;color:#c9d2d9}
+.mp-reg b,.mp-line b,.mp-use b{font-family:var(--mono);color:var(--tx);font-weight:600}
+.mp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 9px 7px}
+.mp-c{min-width:0;border:1px solid var(--ln);border-radius:5px;background:var(--pn2);padding:5px 7px;display:flex;flex-direction:column;gap:1px}
+.mp-c i{font:800 8.5px/1.2 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--dm)}
+.mp-c b{font:700 14px/1.2 var(--mono);color:#fff}
+.mp-c span{font:9.5px/1.2 var(--mono);color:#9fabb4}
+.mp-line{display:grid;grid-template-columns:74px minmax(0,1fr);gap:6px;padding:3px 9px;font-size:11.5px;line-height:1.4;color:#c9d2d9}
+.mp-sh{padding:8px 9px 3px;font:800 9px/1 var(--mono);letter-spacing:.1em;color:var(--bl,#7ec0f5)}
+.mp-sh.amb{color:var(--am)}
+.mp-sc{margin:4px 9px;border:1px solid var(--ln);border-radius:6px;background:#0b0f13;min-width:0}
+.mp-sch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;padding:7px 8px 3px}
+.mp-sch b{font:700 11.5px/1.2 var(--mono);color:#fff;letter-spacing:.03em}
+.mp-st{padding:0 8px 2px;font:700 9.5px/1.3 var(--mono)}
+.mp-st.dn{color:var(--rd)}.mp-st.amb{color:var(--am)}.mp-st.bl{color:#9fabb4}
+.mp-g{grid-template-columns:54px minmax(0,1fr);padding:3px 8px 5px;font-size:11.5px}
+.mp-det{padding:0 8px 7px}
+.mp-det summary{cursor:pointer;font:700 9.5px/1 var(--mono);color:var(--dm);letter-spacing:.06em;padding:3px 0}
+.mp-det ul,.mp-conf{margin:3px 0 0;padding-left:16px;color:#b9c3cb;font-size:11px;line-height:1.4}
+.mp-det li,.mp-conf li{margin:2px 0}
+.mp-det b,.mp-conf b{font-family:var(--mono);color:var(--tx);font-weight:600}
+.mp-conf{padding:2px 9px 4px 25px}
+.mp-none{padding:2px 9px 6px;font-size:11.5px;color:var(--dm)}
+.mp-use{border-top:1px solid var(--ln);padding:8px 9px;font-size:11.5px;line-height:1.45;color:#c9d2d9}
+.mp-div{font:800 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--dm);padding:6px 2px 6px}
+@media (min-width:900px){.mp-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-card+.mp-card{border-left:1px solid var(--ln)}.mp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -408,7 +447,7 @@ function decision(d,a){
  +'<div class="ctx" style="padding-top:0">'+a.ctx.join(' ')+'</div>'
  +'<div class="plan">'+row('lg',a.fast?'LONG<br>IF':'BUY<br>IF',a.long)+row('sh',a.fast?'SHORT<br>IF':'FADE<br>IF',a.short)
  +'<div class="pr fl"><div class="lab">REGIME</div><div class="body"><div class="main" style="font-weight:500">'+a.flip+(a.brk?' '+a.brk:'')+'</div></div></div></div>'
- +'<div class="foot">The map names the levels and whether moves stall or extend; it does not pick the entry. Price still has to react at the level. Price is live (CNBC) when the dot above is green; the options levels are a Cboe snapshot, ~15 min delayed, and open interest updates once a day, so confirm on the chart.</div>';
+ +'<div class="foot">The map names levels; price still has to react at them. Options levels: Cboe snapshot, ~15 min delayed.</div>';
 }
 function ladder(d,a){
  var s=d.spot,rows=a.L.slice(),h='',ins=false;
@@ -653,7 +692,7 @@ function chart(d,a){
  var noteC=R==='1D'?'Candles: CNBC 1-min bars grouped to '+tfNow+'m, regular session 9:30\u201316:00 ET'+(c.ext?' (extended hours not drawn; the live price can include them)':'')+', loaded '+etT(c.got)+'.':R==='5D'?'Candles: CNBC 5-min bars grouped to '+tfNow+'m, regular sessions only, last 5 sessions ('+span+'), loaded '+etT(c5.got)+'.':'Candles: CNBC daily bars, '+span+' ('+B.length+' sessions'+(B[B.length-1].today?', last one built from today\u2019s intraday bars + live price':'')+'), loaded '+etT(cd.got)+'.';
  return '<div class="panel">'+head()+'<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+g+'</svg>'
  +'<div class="gw n">Gamma walls ('+hzName(d)+') <span class="dim">as of '+asof+'</span>'+rr+' \u00b7 <span class="up">Call '+lv(d.call_wall)+'</span> \u00b7 <span style="color:#ef5a78">Put '+lv(d.put_wall)+'</span> \u00b7 <span style="color:#ff8c42">Magnet '+lv(d.magnet)+'</span> \u00b7 <span style="color:#f0d43a">Tip '+f2(d.zero_gamma)+'</span> \u00b7 <span class="dim">EM '+f2(d.em_low)+'\u2013'+f2(d.em_high)+'</span></div>'+xl
- +'<div class="note">'+noteC+' Levels: Cboe options snapshot, ~15 min delayed, open interest updates once a day; the same current levels are drawn across every range. PD = prior day, PW = prior week (Mon\u2013Fri before this week), both from CNBC daily bars. Expiry magnets come from the net-gamma grid only (calls and puts are not split per expiry, so there are no per-expiry call/put walls); a peak at the edge of the stored strike window is skipped. Red tint is below the tipping point (FAST). '+(st.zoom!=='px'?'Levels more than 4% from price are listed at the edge with an arrow.':'Levels outside the range shown are listed at the edge with an arrow.')+'</div></div>';
+ +'<div class="note">'+noteC+' Options levels: Cboe snapshot, ~15 min delayed. Levels outside the range shown are listed at the edge with an arrow.</div></div>';
 }
 var REF={
  BDLM:{c:'BDLM 21',a:'Baltussen, Da, Lammers & Martens (2021)',n:'Hedging Demand and Market Intraday Momentum',u:'https://academicweb.nd.edu/~zda/intramom.pdf',f:'Short-gamma dealer + levered-ETF rebalancing drives last-30-min (3:30\u20134:00 ET) continuation of the rest-of-day move; it mean-reverts over the next 1\u20132 sessions. Muted on positive-gamma days.'},
@@ -906,9 +945,9 @@ function alertsBanner(){
  farAlerts.sort(function(a,b){return b.est_prem-a.est_prem});
  var rows='';
  VOL_JUMPS.slice(0,5).forEach(function(j){
-  rows+='<div class="al-row"><span class="al-tag al-jmp">VOL JUMP</span><b>'+j.sym+' '+(j.cp==='C'?'CALL':'PUT')+' '+lv(j.strike)+'</b><span class="dim">exp '+j.expiry+' ('+j.dte+'D)</span><span class="bl">+'+fmtInt(j.dVol)+' vol (~'+fmtM(j.dPrem)+')</span><span class="dim">between '+cboeET(j.prevTs)+' &amp; '+cboeET(j.newTs)+' \u2014 scan delta, not single print</span></div>';
+  rows+='<div class="al-row"><span class="al-tag al-jmp">VOL JUMP</span><b>'+j.sym+' '+(j.cp==='C'?'CALL':'PUT')+' '+lv(j.strike)+'</b><span class="dim">exp '+j.expiry+' ('+j.dte+'D)</span><span class="bl">+'+fmtInt(j.dVol)+' vol (~'+fmtM(j.dPrem)+')</span><span class="dim">between '+cboeET(j.prevTs)+' &amp; '+cboeET(j.newTs)+'</span></div>';
  });
- function alRow(c){return '<div class="al-row"><span class="al-tag al-day">DAY TOTAL EST.</span><b>'+c.sym+' '+(c.cp==='C'?'CALL':'PUT')+' '+lv(c.strike)+'</b><span class="dim">exp '+c.expiry+' ('+c.dte+'D)</span><span class="amb">cumul. '+fmtM(c.est_prem)+'</span><span class="dim">vol '+fmtInt(c.vol)+' \u00b7 OI '+fmtInt(c.oi)+' \u2014 day total, not 1 print</span></div>'}
+ function alRow(c){return '<div class="al-row"><span class="al-tag al-day">DAY TOTAL EST.</span><b>'+c.sym+' '+(c.cp==='C'?'CALL':'PUT')+' '+lv(c.strike)+'</b><span class="dim">exp '+c.expiry+' ('+c.dte+'D)</span><span class="amb">cumul. '+fmtM(c.est_prem)+'</span><span class="dim">vol '+fmtInt(c.vol)+' \u00b7 OI '+fmtInt(c.oi)+'</span></div>'}
  var shown=nearAlerts.slice(0,3);
  shown.forEach(function(c){rows+=alRow(c)});
  var extra='';
@@ -1001,7 +1040,7 @@ function flowView(){
  return alertsBanner()
   +'<div class="panel"><div class="ph"><span>PREMIUM SUMMARY \u00b7 LATEST SESSION</span><span class="dim">CUMULATIVE VOL EST.</span></div>'
   +'<div class="tbl-wrap"><table class="fl-tbl" style="min-width:540px"><thead><tr><th>Ticker</th><th>Call Est. Prem</th><th>Put Est. Prem</th><th>Total</th><th>C/P</th><th>Call %</th><th>Put %</th><th>Call vs Put Split</th></tr></thead><tbody>'+sumRows+'</tbody></table></div>'
-  +'<div class="note"><b>Latest session only</b> \u2014 estimated as cumulative daily volume \u00d7 mid/last \u00d7 100 from Cboe delayed quotes (~15m delay). No aggressor side (bought at ask / sold at bid) is available in free Cboe chains. <b>Week / Month / Quarter</b> multi-session history is unavailable from free single-session feeds.</div></div>'
+  +'<div class="note">Latest session only. Premium is estimated from cumulative daily volume \u00d7 price; it does not show whether trades were bought or sold. Cboe data is ~15 min delayed.</div></div>'
   +'<div class="panel"><div class="ph"><span>CONTRACT LEADERBOARD \u00b7 CUMULATIVE DAILY VOL</span><span>'+filt.length+' SHOWN</span></div>'
   +'<div class="fl-bar">'
   +'<label>Ticker <select data-fl="flTk">'+tkOpts+'</select></label>'
@@ -1011,7 +1050,7 @@ function flowView(){
   +'<label>Sort <select data-fl="flSort"><option value="prem"'+(st.flSort==='prem'?' selected':'')+'>Est. Prem</option><option value="vol"'+(st.flSort==='vol'?' selected':'')+'>Volume</option><option value="voi"'+(st.flSort==='voi'?' selected':'')+'>Vol/OI</option></select></label>'
   +'</div>'
   +'<div class="tbl-wrap"><table class="fl-tbl"><thead><tr><th>Sym</th><th>T</th><th>Strike</th><th>Expiry</th><th>DTE</th><th>Last</th><th>Bid/Ask</th><th>Vol (Day)</th><th>OI</th><th>Vol/OI</th><th>IV</th><th>\u0394</th><th>Est. Prem</th><th>OTM%</th><th style="text-align:left">Est. Tags</th></tr></thead><tbody>'+(cRows||'<tr><td colspan="15" style="text-align:center;padding:18px" class="dim">No contracts match these filters.</td></tr>')+'</tbody></table></div>'
-  +'<div class="note"><b>Cumulative daily volume, not individual prints.</b> Est. Prem = daily volume \u00d7 option mid (or last) \u00d7 100. Tags (<code>VOL&gt;OI (EST)</code>, <code>VOL&gt;&gt;OI (EST)</code>) flag volume exceeding prior-day open interest and are estimates only.</div></div>';
+  +'</div>';
 }
 
 function thirdFri(y,m){var d=new Date(Date.UTC(y,m-1,1));var add=(5-d.getUTCDay()+7)%7;return new Date(Date.UTC(y,m-1,1+add+14))}
@@ -1088,7 +1127,7 @@ function opexView(){
   +'<div class="tbl-wrap"><table class="op-grid"><thead><tr><th>Date</th><th>Day</th><th>Window / Event</th></tr></thead><tbody>'+wkRows+'</tbody></table></div></div>'
   +'<div class="panel"><div class="ph"><span>EMPIRICAL OPEX-WINDOW RETURNS (1Y)</span><span>CNBC DAILY BARS</span></div>'
   +'<div class="tbl-wrap"><table class="op-grid"><thead><tr><th>Ticker \u00b7 Window</th><th>Sessions</th><th>Mean Daily</th><th>Median</th><th>% Up</th></tr></thead><tbody>'+empH+'</tbody></table></div>'
-  +'<div class="note"><b>Method:</b> Computed live from CNBC 1-year daily close-to-close returns grouped by calendar OpEx week (Mon\u2013Fri of 3rd Friday), Post-OpEx week (following Mon\u2013Fri), and other sessions. Purely descriptive historical data \u2014 no proprietary seasonality signals or forward predictions.</div></div>';
+  +'<div class="note">1-year CNBC daily returns grouped by OpEx week, post-OpEx week, and other sessions. Historical only, not a forecast.</div></div>';
 }
 
 function asofH(d){var l=LV[st.tk],L;
@@ -1260,12 +1299,98 @@ function tpPlans(d,a){
  }
  return plans;
 }
+/* ================= MORNING TRADE PLAN \u00b7 SPY & QQQ (DEC 18) ================= */
+function mpClock(ms){try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).forEach(function(p){o[p.type]=p.value});return o}catch(e){return null}}
+function mpSnapLabel(D0){
+ var ms=Date.parse(String(D0.cboe_timestamp).replace(' ','T')+'Z');if(!isFinite(ms))return {when:'unknown',txt:'Snapshot time unavailable.'};
+ var c=mpClock(ms);if(!c)return {when:'unknown',txt:''};
+ var hm=+c.hour*60+ +c.minute,wd=c.weekday,date=c.year+'-'+({'Jan':'01','Feb':'02','Mar':'03','Apr':'04','May':'05','Jun':'06','Jul':'07','Aug':'08','Sep':'09','Oct':'10','Nov':'11','Dec':'12'}[c.month])+'-'+c.day;
+ var sess=(D0.flow_summary||{}).session_date||String(D0.underlying_last_trade_et||'').slice(0,10);
+ var when;
+ if(wd==='Sat'||wd==='Sun')when='weekend';
+ else if(sess&&date<sess)when='earlier';
+ else if(hm<240)when='overnight';
+ else if(hm<570)when='premarket';
+ else if(hm<960)when='intraday';
+ else when='afterclose';
+ var txt={weekend:'Taken on a weekend, not a premarket snapshot.',earlier:'Taken on an earlier date ('+date+') than the session '+sess+', not a premarket snapshot for this session.',
+  overnight:'Taken overnight, before the premarket session.',premarket:'Taken before the 9:30 AM ET open, so it reflects premarket options data.',
+  intraday:'Taken during regular hours, not before the open, so this is not a premarket snapshot.',afterclose:'Taken after the 4:00 PM ET close, not before the open, so this is not a premarket snapshot.'}[when];
+ return {when:when,txt:txt};
+}
+function mpLevels(tk){
+ var e=eff(tk),a=analyze(e),D0=D[tk],gp=D0.gex_profile||{};
+ return {tk:tk,e:e,a:a,D0:D0,gp:gp,s:e.spot,zg:e.zero_gamma,cw:e.call_wall,pw:e.put_wall,mg:e.magnet,mp:e.max_pain,em:e.expected_move||e.spot*0.01};
+}
+function mpCard(tk){
+ var L=mpLevels(tk),e=L.e,a=L.a,D0=L.D0,gp=L.gp,s=L.s,zg=L.zg,fast=a.fast,l=LV[tk];
+ var em=L.em,near=function(x){return tpNearby(x,s,em)};
+ var sess=(D0.flow_summary||{}).session_date||String(D0.underlying_last_trade_et||'').slice(0,10);
+ var sl=mpSnapLabel(D0);
+ var h='<div class="mp-card" data-mp="'+tk+'"><div class="mp-h"><b>'+tk+'</b><span class="mp-rg '+(fast?'dn':'up')+'">'+(fast?'NEGATIVE GAMMA \u00b7 FAST':'POSITIVE GAMMA \u00b7 SLOW')+'</span></div>';
+ // timestamps
+ h+='<div class="mp-ts"><div><i>SESSION</i><span>'+(sess?esc(sess):'\u2014')+(e.hz&&e.hz!=='all'?' \u00b7 horizon: '+esc(e.hz):' \u00b7 all expirations')+'</span></div>'
+  +'<div><i>OPTIONS SNAPSHOT</i><span>Cboe '+cboeET(D0.cboe_timestamp)+' \u00b7 options trade time '+fmtAsOf(D0.underlying_last_trade_et)+' \u00b7 ~15 min delayed</span></div>'
+  +'<div><i>PRICE</i><span>'+(l?f2(l.last)+' \u00b7 CNBC live '+etT(Date.parse(fixT(l.t))):f2(D0.spot)+' \u00b7 options snapshot (live quote unavailable)')+'</span></div>'
+  +'<div class="mp-honest">'+sl.txt+' The plan uses whatever options snapshot is loaded now.</div></div>';
+ // regime + levels
+ var dist=zg!=null?(s-zg):null;
+ h+='<div class="mp-reg">'+(zg!=null?'Spot <b>'+f2(s)+'</b> is <b>'+f2(Math.abs(dist))+'</b> ('+(Math.abs(dist)/s*100).toFixed(2)+'%) '+(dist>=0?'above':'below')+' the gamma flip <b>'+f2(zg)+'</b>. ':'No gamma flip found in the chain. ')
+  +'Net gamma '+bn(e.net_gex)+'. The flip sets strategy and size, not direction: '+(fast?'below it, trade continuation after a level breaks, at reduced size.':'above it, favor fading tests of the call wall and buying holds at the put wall.')+'</div>';
+ function cell(k,v,sub,cls){return '<div class="mp-c'+(cls?' '+cls:'')+'"><i>'+k+'</i><b>'+v+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>'}
+ function rel(x){return x!=null&&isFinite(x)?sg(x-s)+' ('+sg((x-s)/s*100,2)+'%)':''}
+ h+='<div class="mp-grid">'
+  +cell('SPOT',f2(s),l?'live':'snapshot')
+  +cell('GAMMA FLIP',zg!=null?f2(zg):'\u2014',zg!=null?('spot '+f2(Math.abs(s-zg))+' '+(s>=zg?'above':'below')):'')
+  +cell('CALL WALL',lv(L.cw),rel(L.cw))
+  +cell('PUT WALL',lv(L.pw),rel(L.pw))
+  +cell('MAGNET',lv(L.mg),rel(L.mg)+(near(L.mg)?'':' \u00b7 far'))
+  +cell('MAX PAIN',L.mp!=null?lv(L.mp):'\u2014',rel(L.mp)+(L.mp!=null&&!near(L.mp)?' \u00b7 far':''))
+  +cell('EXP. MOVE LOW',f2(e.em_low),rel(e.em_low))
+  +cell('EXP. MOVE HIGH',f2(e.em_high),rel(e.em_high))
+  +'</div>';
+ var d0cw=gp.dte0_call_wall,d0pw=gp.dte0_put_wall;
+ if(d0cw!=null||d0pw!=null)h+='<div class="mp-line"><i>0DTE WALLS</i><span>'+md(gp.dte0_expiry)+(gp.dte0_is_today?' (today)':'')+': call '+(d0cw!=null?'<b>'+lv(d0cw)+'</b> ('+sg(d0cw-s)+')':'\u2014')+', put '+(d0pw!=null?'<b>'+lv(d0pw)+'</b> ('+sg(d0pw-s)+')':'\u2014')+(gp.dte0_net_gex!=null?', 0DTE net gamma '+bn(gp.dte0_net_gex):'')+'</span></div>';
+ else h+='<div class="mp-line"><i>0DTE WALLS</i><span>Not available in this snapshot.</span></div>';
+ var oc=(D0.opex_calendar||[])[0]||{},tw=D0.opex_week_share_pct,nw=D0.next_week_share_pct,ns=D0.nearest_share_pct;
+ var ex=[];
+ if(D0.nearest_expiry)ex.push('Nearest expiry <b>'+md(D0.nearest_expiry)+'</b>'+(ns!=null?' holds <b>'+ns.toFixed(1)+'%</b> of gross gamma':''));
+ if(tw!=null)ex.push('<b>'+tw.toFixed(1)+'%</b> of gross gamma expires this week');
+ if(nw!=null)ex.push(nw.toFixed(1)+'% next week');
+ if(oc.date)ex.push('next monthly OpEx '+md(oc.date)+(oc.is_quarterly?' (quarterly)':'')+(oc.days_away===0?' is today':oc.days_away!=null?' in '+oc.days_away+' day'+(oc.days_away===1?'':'s'):''));
+ h+='<div class="mp-line"><i>EXPIRATION</i><span>'+(ex.length?ex.join(' \u00b7 ')+'.':'Expiration data unavailable.')+(oc.days_away===0?' Gamma tied to today\u2019s expiry rolls off at the close, so levels can shift next session.':'')+'</span></div>';
+ // scenarios: same rules as the per-ticker plans below
+ var plans=tpPlans(e,a);
+ h+='<div class="mp-sh">SCENARIOS \u00b7 IF / THEN</div>';
+ plans.forEach(function(p,i){
+  var stc=p.status[0],scl=/INVALID/.test(stc)?'dn':/BEYOND|AT /.test(stc)?'amb':'bl';
+  h+='<div class="mp-sc"><div class="mp-sch"><span class="tp-n">'+(i+1)+'</span><b>'+p.name+'</b><span class="tp-d '+p.cls+'">'+p.dir+'</span></div>'
+   +'<div class="mp-st '+scl+'">'+stc+'</div>'
+   +'<div class="tp-g mp-g"><i>IF</i><span>'+p.trig+'</span><i>ENTRY</i><span>'+p.entry+'</span><i>TARGETS</i><span>'+p.targets+'</span><i>INVALID</i><span>'+p.inval+'</span><i>SIZE</i><span>'+p.size+'</span></div>'
+   +'<details class="mp-det"><summary>Supporting data</summary><ul>'+p.support.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></details></div>';
+ });
+ // conflicts, deduped across the scenarios
+ var seen={},conf=[];plans.forEach(function(p){(p.conflict||[]).forEach(function(c){if(!seen[c]){seen[c]=1;conf.push(c)}})});
+ if(l&&D0.spot!=null&&Math.abs(l.last-D0.spot)>0.005)conf.push('Live price <b>'+f2(l.last)+'</b> differs from the options-snapshot spot <b>'+f2(D0.spot)+'</b> by '+f2(Math.abs(l.last-D0.spot))+' pts; levels come from the snapshot.');
+ if(sl.when!=='premarket')conf.push('Snapshot timing: '+sl.txt.charAt(0).toLowerCase()+sl.txt.slice(1));
+ h+='<div class="mp-sh amb">CONFLICTING DATA</div>'+(conf.length?'<ul class="mp-conf">'+conf.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div class="mp-none">No conflicting data flagged by these checks.</div>');
+ return h+'</div>';
+}
+function morningPlanSection(){
+ var tks=['SPY','QQQ'].filter(function(k){return D[k]});
+ if(!tks.length)return '';
+ var h='<div class="panel mp-wrap" id="morningPlan"><div class="sg-head"><div><div class="sg-title">MORNING TRADE PLAN \u00b7 SPY &amp; QQQ</div><div class="sg-sub">MODEL-BASED IDEAS, NOT GUARANTEED TRADES \u00b7 BUILT FROM THE OPTIONS SNAPSHOT LOADED NOW</div></div></div>';
+ h+='<div class="note mp-disc"><b>Model-based ideas, not guaranteed trades.</b> Key levels and if/then scenarios for SPY and QQQ, using the same rules as the trade plans below. Gamma is a map of where hedging may matter, not a prediction, and dealer positioning is an estimate.</div>';
+ h+='<div class="mp-cols">'+tks.map(mpCard).join('')+'</div>';
+ h+='<div class="mp-use"><b>DURING THE SESSION:</b> compare price with the plan. A wick through a level is not confirmation. Treat a break as confirmed only after a <b>15-minute close</b> beyond the level and a <b>held retest</b>. If a scenario\u2019s invalidation happens, drop it rather than averaging in. Options data is about 15 minutes delayed.</div>';
+ return h+'</div><div class="mp-div">PER-TICKER TRADE PLANS</div>';
+}
 function tradePlansView(d,a){
  var D0=D[d.ticker],plans=tpPlans(d,a),l=LV[st.tk];
  var ts='Options: Cboe snapshot '+cboeET(D0.cboe_timestamp)+' (~15 min delayed), options trade time '+fmtAsOf(D0.underlying_last_trade_et)+'. Price: '+(l?'CNBC live '+etT(Date.parse(fixT(l.t))):'snapshot '+fmtAsOf(D0.underlying_last_trade_et))+'.';
- var h='<div class="panel tp-wrap"><div class="sg-head"><div><div class="sg-title">TRADE PLANS \u00b7 '+d.ticker+'</div><div class="sg-sub">MODEL-BASED IDEAS, NOT GUARANTEED TRADES \u00b7 '+(a.fast?'NEGATIVE GAMMA \u00b7 MOMENTUM, REDUCED SIZE':'POSITIVE GAMMA \u00b7 MEAN REVERSION BETWEEN WALLS')+'</div></div><span class="'+(a.fast?'badge-neg':'badge-pos')+'">'+(a.fast?'FAST':'SLOW')+'</span></div>';
+ var h=morningPlanSection()+'<div class="panel tp-wrap"><div class="sg-head"><div><div class="sg-title">TRADE PLANS \u00b7 '+d.ticker+'</div><div class="sg-sub">MODEL-BASED IDEAS, NOT GUARANTEED TRADES \u00b7 '+(a.fast?'NEGATIVE GAMMA \u00b7 MOMENTUM, REDUCED SIZE':'POSITIVE GAMMA \u00b7 MEAN REVERSION BETWEEN WALLS')+'</div></div><span class="'+(a.fast?'badge-neg':'badge-pos')+'">'+(a.fast?'FAST':'SLOW')+'</span></div>';
  h+='<div class="tp-strip">'+TK_ORDER.filter(function(k){return D[k]}).map(function(k){var e=eff(k),aa=analyze(e);return '<button class="tp-chip'+(k===st.tk?' on':'')+'" data-tptk="'+k+'"><b>'+k+'</b><span class="'+(aa.fast?'dn':'up')+'">'+(aa.fast?'\u2212\u03b3':'\uff0b\u03b3')+'</span></button>'}).join('')+'</div>';
- h+='<div class="note tp-disc"><b>Model-based ideas, not guaranteed trades.</b> Built only from the gamma map, scanner, and premium estimates already on this page. Options data from Cboe is about 15 minutes delayed and open interest updates once a day. Premium is cumulative volume \u00d7 price; it does not show whether trades were bought or sold. A breakout needs acceptance: a 15-minute close beyond the level plus a held retest. Status uses the current price only and cannot confirm acceptance.</div>';
+ h+='<div class="note tp-disc">Cboe options data is about 15 minutes delayed. Premium is estimated from cumulative volume and does not show whether trades were bought or sold. Status uses the current price only and cannot confirm acceptance.</div>';
  plans.forEach(function(p,i){
   var stc=p.status[0],scl=/INVALID/.test(stc)?'dn':/BEYOND|AT /.test(stc)?'amb':'bl';
   h+='<div class="tp"><div class="tp-h"><span class="tp-n">'+(i+1)+'</span><div class="tp-t"><b>'+p.name+'</b><span class="tp-d '+p.cls+'">'+p.dir+'</span></div></div>'
@@ -1273,7 +1398,7 @@ function tradePlansView(d,a){
    +'<div class="tp-g"><i>TRIGGER</i><span>'+p.trig+'</span><i>ENTRY</i><span>'+p.entry+'</span><i>TARGETS</i><span>'+p.targets+'</span><i>INVALID</i><span>'+p.inval+'</span><i>SIZE</i><span>'+p.size+'</span></div>'
    +'<div class="tp-s"><div class="tp-k up">SUPPORTING DATA</div><ul>'+p.support.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
    +'<div class="tp-s"><div class="tp-k amb">CONFLICTING DATA</div>'+(p.conflict.length?'<ul>'+p.conflict.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div class="tp-none">No conflicting data flagged by these checks.</div>')+'</div>'
-   +'<div class="tp-ts">'+ts+'</div></div>';
+   +(i===plans.length-1?'<div class="tp-ts">'+ts+'</div>':'')+'</div>';
  });
  return h+'</div>';
 }
