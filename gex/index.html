@@ -18,6 +18,7 @@
 :root{color-scheme:dark only;--bg:#06080a;--pn:#0b0f12;--pn2:#10161a;--ln:#1b2329;--tx:#d9e0e6;--dm:#6c7a85;--gr:#2fbf74;--rd:#ef5260;--am:#f0a83a;--bl:#7aa7ff;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","DejaVu Sans Mono",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#06080a!important;color:#d9e0e6!important}
+html,body{overscroll-behavior-x:none}
 body{font:13px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:6px 10px 28px}
 .n{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -245,6 +246,59 @@ a.cite:active{background:#1b252c}
 .op-v{background:#112622;color:#5ce0c5;border:1px solid #21594f}
 @media (min-width:900px){.wrap{max-width:1280px;grid-template-columns:390px minmax(0,1fr)}.right,.left{min-width:0}}
 
+
+/* --- Phone navigation (Dec 18) --- */
+header,.hr{min-width:0}
+.hr{flex:0 1 auto}
+.left,.right,#view{min-width:0;max-width:100%}
+@media (max-width:899px){
+ .wrap{display:flex;flex-direction:column}
+ .left,.right{display:contents}
+ .left>header{order:1}.left>.asof{order:2}
+ .right>.tabs{order:3}
+ .left>#hz{order:4}.left>#hzl{order:5}.left>#quote{order:6}.left>#read{order:7}.left>#dec{order:8}
+ .right>#view{order:9}
+.right>.tabs{position:sticky;top:0;z-index:6;margin:4px -10px 0;padding:4px 8px 5px;padding-top:calc(4px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:4px;overflow:visible;border-bottom:1px solid var(--ln);background:rgba(6,8,10,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+ .right>.tabs button{flex:0 0 calc((100% - 20px)/6);min-width:0;min-height:38px;padding:6px 1px;font-size:10px;letter-spacing:.03em;border:1px solid var(--ln);border-radius:5px;background:var(--pn);margin:0;white-space:nowrap}
+ .right>.tabs button:nth-child(n+7){flex-basis:calc((100% - 20px)/6)}
+ .right>.tabs button.on{color:#fff;border-color:var(--am);background:#1b252c;box-shadow:inset 0 -2px 0 var(--am)}
+ .right>#view{scroll-margin-top:0;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px)}
+}
+@media (max-width:420px){
+ header{flex-wrap:nowrap;gap:6px}
+ .brand{flex:0 1 auto;min-width:0}
+ .hr{gap:4px}
+ .seg button{padding:8px 8px}
+ .tksel{max-width:64px;padding:7px 3px}
+ .rf{padding:8px 6px}
+}
+@media (max-width:345px){.brand small{display:none}.rf{font-size:0;gap:0;padding:8px 7px}.seg button{padding:8px 6px}}
+/* Trade plans */
+.tp-strip{display:flex;flex-wrap:wrap;gap:4px;padding:7px 8px;border-bottom:1px solid var(--ln)}
+.tp-chip{background:var(--pn2);border:1px solid var(--ln);border-radius:5px;color:var(--dm);font:700 10px/1 var(--mono);padding:8px 7px;cursor:pointer;display:flex;gap:4px;align-items:center;min-height:32px}
+.tp-chip.on{border-color:var(--am);color:#fff;background:#1b252c}
+.tp-disc{border-bottom:1px solid var(--ln)}
+.tp{border-top:1px solid var(--ln);padding:0 0 4px;min-width:0}
+.tp-h{display:flex;gap:8px;align-items:center;padding:9px 9px 6px}
+.tp-n{font:800 10px/1 var(--mono);color:#06080a;background:var(--am);border-radius:3px;padding:4px 6px}
+.tp-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tp-t b{font:700 12px/1.2 var(--mono);letter-spacing:.04em;color:#fff}
+.tp-d{font:700 9.5px/1.2 var(--mono);letter-spacing:.06em}
+.tp-d.sh{color:var(--rd)}.tp-d.lg{color:var(--gr)}.tp-d.fl{color:var(--am)}
+.tp-status{margin:0 9px 6px;padding:6px 8px;border:1px solid var(--ln);border-radius:5px;background:#0d1216;font:11px/1.35 var(--mono);display:flex;flex-direction:column;gap:2px}
+.tp-status span{color:#b9c3cb;font-weight:400}
+.tp-g{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 8px;padding:4px 9px 8px;font-size:12px;color:#c9d2d9}
+.tp-g i{font:800 9px/1.5 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--dm)}
+.tp-g b{font-family:var(--mono);font-weight:600;color:var(--tx)}
+.tp-s{padding:4px 9px 6px}
+.tp-k{font:800 9px/1 var(--mono);letter-spacing:.1em;margin-bottom:4px}
+.tp-s ul{margin:0;padding-left:16px;color:#b9c3cb;font-size:11.5px;line-height:1.4}
+.tp-s li{margin:2px 0}
+.tp-s b{font-family:var(--mono);color:var(--tx);font-weight:600}
+.tp-none{font-size:11.5px;color:var(--dm)}
+.tp-ts{padding:4px 9px 8px;font:9.5px/1.35 var(--mono);color:var(--dm)}
+.tabs button[data-p="plans"]{white-space:normal;line-height:1.15;padding-top:3px;padding-bottom:3px}
+@media (max-width:374px){.right>.tabs button{font-size:9.5px;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -261,7 +315,7 @@ a.cite:active{background:#1b252c}
 <section class="dec" id="dec"></section>
 </div>
 <div class="right">
-<nav class="tabs" id="tabs"><button data-p="levels">LEVELS</button><button data-p="spxgex">SPX GEX</button><button data-p="scanner">SCANNER</button><button data-p="flow">FLOW</button><button data-p="opex">OPEX</button><button data-p="chart">CHART</button><button data-p="weekly">WEEKLY</button><button data-p="playbook">PLAYBOOK</button><button data-p="strikes">STRIKES</button><button data-p="profile">PROFILE</button><button data-p="grid">GRID</button></nav>
+<nav class="tabs" id="tabs"><button data-p="levels">LEVELS</button><button data-p="spxgex">SPX GEX</button><button data-p="scanner">SCANNER</button><button data-p="flow">FLOW</button><button data-p="opex">OPEX</button><button data-p="chart">CHART</button><button data-p="weekly">WEEKLY</button><button data-p="playbook">PLAYBOOK</button><button data-p="strikes">STRIKES</button><button data-p="profile">PROFILE</button><button data-p="grid">GRID</button><button data-p="plans" aria-label="Trade plans">TRADE<br>PLANS</button></nav>
 <div id="view"></div>
 </div>
 </div>
@@ -1055,7 +1109,7 @@ function render(full){
  document.getElementById('hz').innerHTML=hzBar(d);document.getElementById('hzl').innerHTML=hzLine(d);
  document.getElementById('read').innerHTML=deskRead(d,a);
  document.getElementById('dec').innerHTML=decision(d,a);
- if(full!==false||st.tab!=='grid'){var v={levels:ladder,spxgex:spxGex,scanner:scannerView,flow:flowView,opex:opexView,chart:chart,weekly:weekly,playbook:playbook,strikes:strikes,profile:profile,grid:grid}[st.tab]||ladder;document.getElementById('view').innerHTML=v(d,a)}
+ if(full!==false||st.tab!=='grid'){var v={levels:ladder,spxgex:spxGex,scanner:scannerView,flow:flowView,opex:opexView,chart:chart,weekly:weekly,playbook:playbook,strikes:strikes,profile:profile,grid:grid,plans:tradePlansView}[st.tab]||ladder;document.getElementById('view').innerHTML=v(d,a)}
  try{history.replaceState(null,'','#'+st.tk+':'+st.tab)}catch(e){}
  if(st.tab==='chart')chartLoads(st.tk,false).forEach(function(p){p.then(function(){render(false)},function(){render(false)})});
  if(st.tab==='opex'){['SPY','QQQ'].forEach(function(k){if(!CD[k]&&!CDL[k])loadDaily(k).then(function(){render(false)},function(){})})}
@@ -1073,14 +1127,189 @@ function refresh(manual){
 }
 document.getElementById('seg').addEventListener('click',function(e){var t=e.target.closest('button');if(t){st.tk=t.dataset.t;render()}});
 document.getElementById('tksel').addEventListener('change',function(e){if(D[e.target.value]){st.tk=e.target.value;render()}});
-document.getElementById('tabs').addEventListener('click',function(e){var t=e.target.closest('button');if(t){st.tab=t.dataset.p;render()}});
+/* ================= TRADE PLANS (DEC 18) ================= */
+function tpNearby(x,s,em){return x!=null&&isFinite(x)&&Math.abs(x-s)<=Math.max(1.5*(em||s*0.01),s*0.015)}
+function tpPlans(d,a){
+ var D0=D[d.ticker],s=d.spot,fast=a.fast,zg=d.zero_gamma,cw=d.call_wall,pw=d.put_wall,mg=d.magnet,mp=d.max_pain;
+ var em=d.expected_move||s*0.01,gp=D0.gex_profile||{},sc=D0.scanner||{},fl=D0.flow_summary||{};
+ var tol=Math.max(s*0.0015,em*0.08),plans=[];
+ var mgNear=tpNearby(mg,s,em),mpNear=tpNearby(mp,s,em);
+ var d0cw=gp.dte0_call_wall,d0pw=gp.dte0_put_wall,d0mg=gp.dte0_magnet;
+ function L(px,name){return {px:px,name:name}}
+ function uniq(arr){var out=[];arr.forEach(function(l){if(!l||l.px==null||!isFinite(l.px))return;var e=out.filter(function(o){return Math.abs(o.px-l.px)<1e-9})[0];if(e){if(e.name.indexOf(l.name)<0)e.name+=' / '+l.name}else out.push({px:l.px,name:l.name})});return out}
+ function aboveOf(x,arr){return uniq(arr).filter(function(l){return l.px>x+1e-9}).sort(function(p,q){return p.px-q.px})}
+ function belowOf(x,arr){return uniq(arr).filter(function(l){return l.px<x-1e-9}).sort(function(p,q){return q.px-p.px})}
+ var pool=[L(cw,'call wall'),L(pw,'put wall')];
+ if(mgNear)pool.push(L(mg,'magnet'));
+ if(mpNear)pool.push(L(mp,'max pain'));
+ if(zg!=null)pool.push(L(zg,'gamma flip'));
+ pool.push(L(d.em_high,'EM high'),L(d.em_low,'EM low'));
+ if(d0cw!=null)pool.push(L(d0cw,'0DTE call wall'));
+ if(d0pw!=null)pool.push(L(d0pw,'0DTE put wall'));
+ if(d0mg!=null&&tpNearby(d0mg,s,em))pool.push(L(d0mg,'0DTE magnet'));
+ (d.strikes||[]).forEach(function(k){if(k<pw-1e-9&&k>=pw-Math.max(1.5*em,s*0.015))pool.push(L(k,'strike'))});
+ (d.call_levels||[]).forEach(function(k){pool.push(L(k,'call level'))});
+ function fmtT(arr){return arr.length?arr.map(function(l){return '<b>'+lv(l.px)+'</b> '+l.name+' ('+sg(l.px-s)+')'}).join(' \u2192 '):'no nearby mapped level beyond the entry; use the expected-move edge'}
+ function biasDir(){var b=String(sc.bias||'').toLowerCase();return b.indexOf('bull')>=0?1:b.indexOf('bear')>=0?-1:0}
+ var cp=fl.call_pct,pp=fl.put_pct;
+ function flowTxt(){return cp==null?'Flow premium estimate unavailable.':'Premium estimate: calls '+fmtM(fl.call_prem)+' ('+cp.toFixed(1)+'%) vs puts '+fmtM(fl.put_prem)+' ('+(pp!=null?pp.toFixed(1):'\u2014')+'%), C/P '+(fl.cp_ratio!=null?fl.cp_ratio.toFixed(2):'\u2014')+'. Estimated from cumulative volume \u00d7 price, not bought/sold side.'}
+ function flowLean(){if(cp==null||pp==null)return 0;return cp>=60?1:pp>=60?-1:0}
+ var oc=(D0.opex_calendar||[])[0]||{},tw=D0.opex_week_share_pct;
+ function opexTxt(){var t=oc.date?('Next monthly OpEx '+md(oc.date)+(oc.is_quarterly?' (quarterly)':'')+(oc.days_away===0?' is today':oc.days_away!=null?' in '+oc.days_away+' day'+(oc.days_away===1?'':'s'):'')):'OpEx date unavailable';if(tw!=null)t+=' \u00b7 '+tw.toFixed(1)+'% of gross gamma expires this week';return t+'.'}
+ function regimeTxt(){return (zg!=null?('Spot '+f2(s)+' is '+(s>=zg?f2(s-zg)+' above':f2(zg-s)+' below')+' the gamma flip '+f2(zg)):'No gamma flip found in the chain')+'; net gamma '+bn(d.net_gex)+' \u2192 '+(fast?'NEGATIVE / FAST regime':'POSITIVE / SLOW regime')+'.'}
+ function baseSupport(dir){
+  var out=[regimeTxt(),'Call wall <b>'+lv(cw)+'</b> ('+sg(cw-s)+'), put wall <b>'+lv(pw)+'</b> ('+sg(pw-s)+'), magnet <b>'+lv(mg)+'</b> ('+sg(mg-s)+')'+(mgNear?'':' \u2014 far from spot, not used as a target')+', max pain <b>'+(mp!=null?lv(mp):'\u2014')+'</b>'+(mp!=null?' ('+sg(mp-s)+')':'')+(mp!=null&&!mpNear?' \u2014 far from spot, not used as a target':'')+'.'];
+  if(d0cw!=null||d0pw!=null)out.push('0DTE ('+md(gp.dte0_expiry)+') walls: call '+(d0cw!=null?'<b>'+lv(d0cw)+'</b>':'\u2014')+', put '+(d0pw!=null?'<b>'+lv(d0pw)+'</b>':'\u2014')+(gp.dte0_net_gex!=null?', 0DTE net gamma '+bn(gp.dte0_net_gex):'')+'.');
+  out.push('Expected-move range <b>'+f2(d.em_low)+'\u2013'+f2(d.em_high)+'</b> (\u00b1'+f2(em)+').');
+  if(sc.score!=null)out.push('Scanner: '+esc(sc.bias||'\u2014')+', model score '+sc.score+(sc.summary?' \u2014 \u201c'+esc(sc.summary)+'\u201d':'')+'.');
+  out.push(flowTxt());out.push(opexTxt());
+  return out;
+ }
+ function conflicts(dir,kind){
+  var c=[],bd=biasDir(),fd=flowLean();
+  if(bd&&bd!==dir)c.push('Scanner bias is '+esc(sc.bias)+' (score '+sc.score+'), against this '+(dir>0?'long':'short')+' plan.');
+  if(bd===0&&sc.bias)c.push('Scanner bias is '+esc(sc.bias)+' (score '+sc.score+'): no directional support.');
+  if(fd&&fd!==dir)c.push('Premium estimate leans '+(fd>0?'to calls ('+cp.toFixed(1)+'%)':'to puts ('+pp.toFixed(1)+'%)')+', against this '+(dir>0?'long':'short')+' plan. Premium side is not aggressor side.');
+  if(mp!=null&&mg!=null&&Math.abs(mp-mg)>Math.max(em*0.5,s*0.004))c.push('Max pain <b>'+lv(mp)+'</b> and magnet <b>'+lv(mg)+'</b> disagree by '+f2(Math.abs(mp-mg))+' pts'+(mpNear?'':'; max pain is far from spot')+(mgNear?'':'; magnet is far from spot')+'.');
+  if(sc.summary&&mp!=null&&/max pain/i.test(sc.summary)&&Math.abs(mp-s)>Math.max(em,s*0.01))c.push('Scanner text points toward '+lv(mp)+' max pain, but that is '+f2(Math.abs(mp-s))+' pts from spot '+f2(s)+', outside the \u00b1'+f2(em)+' expected move.');
+  if(!mgNear)c.push('All-expiry magnet <b>'+lv(mg)+'</b> is '+f2(Math.abs(mg-s))+' pts ('+(Math.abs(mg-s)/s*100).toFixed(1)+'%) from spot, so it is not a nearby target.');
+  if(d0cw!=null&&Math.abs(d0cw-cw)>1e-9)c.push('0DTE call wall '+lv(d0cw)+' differs from the all-expiry call wall '+lv(cw)+'.');
+  if(d0pw!=null&&Math.abs(d0pw-pw)>1e-9)c.push('0DTE put wall '+lv(d0pw)+' differs from the all-expiry put wall '+lv(pw)+'.');
+  if(kind==='fade'&&fast)c.push('Negative gamma: fades are lower quality.');
+  if(kind==='break'&&!fast)c.push('Positive gamma: breakouts tend to stall unless acceptance is clear.');
+  if(oc.days_away===0&&kind==='break')c.push('Monthly OpEx is today: gamma rolls off at the close, so late breakouts can reverse next session.');
+  if(oc.days_away===0&&kind==='fade'&&tw!=null&&tw>=25)c.push('OpEx day with '+tw.toFixed(1)+'% of gamma expiring: pin effects fade after the roll-off.');
+  if(zg==null)c.push('Gamma flip unavailable, so regime is judged from net gamma only.');
+  return c;
+ }
+ function stFade(dir,lvl,inval){
+  if(dir<0){if(s>lvl+tol&&s<=inval)return ['ABOVE WALL \u00b7 FADE ONLY ON REJECTION BACK BELOW','Spot '+f2(s)+' is '+f2(s-lvl)+' above '+lv(lvl)+' but not beyond the invalidation '+lv(inval)+'. Acceptance is not confirmed by snapshot data.'];
+   if(s>inval)return ['INVALIDATED','Spot '+f2(s)+' is above '+lv(inval)+'. If the break holds (15m close + held retest), the playbook flips to breakout long.'];
+   if(s>=lvl-tol)return ['AT LEVEL \u00b7 WAIT FOR REJECTION','Spot '+f2(s)+' is at the '+lv(lvl)+' area. Needs a rejection on the chart; not an automatic short.'];
+   return ['WAITING FOR TRIGGER','Spot '+f2(s)+' is '+f2(lvl-s)+' below '+lv(lvl)+'.'];}
+  if(s<inval)return ['INVALIDATED','Spot '+f2(s)+' is below '+lv(inval)+'. A held break turns the put wall into a trapdoor.'];
+  if(s<=lvl+tol)return ['AT LEVEL \u00b7 WAIT FOR REACTION','Spot '+f2(s)+' is at the '+lv(lvl)+' area. Needs buyers to defend it on the chart.'];
+  return ['WAITING FOR TRIGGER','Spot '+f2(s)+' is '+f2(s-lvl)+' above '+lv(lvl)+'.'];
+ }
+ function stBreak(dir,lvl,fail){
+  if(dir>0){ if(s>lvl+tol)return ['BEYOND LEVEL \u00b7 ACCEPTANCE NOT CONFIRMED','Spot '+f2(s)+' is above '+lv(lvl)+'. Needs a 15-minute close beyond it plus a held retest; snapshot data cannot confirm that.'];
+   if(s>=lvl-tol)return ['AT LEVEL \u00b7 WAIT FOR ACCEPTANCE','Spot '+f2(s)+' is testing '+lv(lvl)+'.'];
+   return ['WAITING FOR TRIGGER','Spot '+f2(s)+' is '+f2(lvl-s)+' below '+lv(lvl)+'.'];}
+  if(s<lvl-tol)return ['BEYOND LEVEL \u00b7 ACCEPTANCE NOT CONFIRMED','Spot '+f2(s)+' is below '+lv(lvl)+'. Needs a 15-minute close beyond it plus a held retest; snapshot data cannot confirm that.'];
+  if(s<=lvl+tol)return ['AT LEVEL \u00b7 WAIT FOR ACCEPTANCE','Spot '+f2(s)+' is testing '+lv(lvl)+'.'];
+  return ['WAITING FOR TRIGGER','Spot '+f2(s)+' is '+f2(s-lvl)+' above '+lv(lvl)+'.'];
+ }
+ var buf=Math.max(s*0.001,em*0.1);
+ if(!fast){
+  var ft=belowOf(cw,pool.filter(function(l){return l.name!=='gamma flip'||l.px>pw})).slice(0,2);
+  var fstat=stFade(-1,cw,cw+buf);
+  plans.push({name:'FADE CALL WALL',dir:'SHORT / FADE',cls:'sh',size:'Full size allowed (positive gamma), tight stop',
+   trig:'Price rallies into the call wall <b>'+lv(cw)+'</b> and is rejected on the first test (stall or reversal candle). Do not fade a 15m close above it.',
+   entry:'<b>'+lv(cw-tol)+'\u2013'+lv(cw+tol)+'</b> around the call wall',
+   targets:fmtT(ft.length?ft:belowOf(cw,pool).slice(0,1)),
+   inval:'15m acceptance above <b>'+lv(cw+buf)+'</b> (close beyond + held retest).',
+   status:fstat,support:baseSupport(-1),conflict:conflicts(-1,'fade')});
+  var lt=aboveOf(pw,pool.filter(function(l){return l.name!=='gamma flip'})).slice(0,2);
+  plans.push({name:'BUY PUT WALL DIP',dir:'LONG / BUY DIP',cls:'lg',size:'Full size allowed (positive gamma), tight stop',
+   trig:'Price dips into the put wall <b>'+lv(pw)+'</b> and holds (buyers defend it).',
+   entry:'<b>'+lv(pw-tol)+'\u2013'+lv(pw+tol)+'</b> around the put wall',
+   targets:fmtT(lt),
+   inval:'15m acceptance below <b>'+lv(pw-buf)+'</b> (close beyond + held retest).',
+   status:stFade(1,pw,pw-buf),support:baseSupport(1),conflict:conflicts(1,'fade')});
+  var bt=aboveOf(cw,pool.concat([L(d.em_high,'EM high')])).slice(0,2);
+  plans.push({name:'BREAKOUT ABOVE CALL WALL',dir:'LONG / CONTINUATION',cls:'lg',size:'Only after acceptance; otherwise stand aside',
+   trig:'Acceptance above the call wall <b>'+lv(cw)+'</b>: a 15-minute close above it, then a held retest that holds it as support.',
+   entry:'Retest of <b>'+lv(cw)+'</b> from above after the 15m close',
+   targets:fmtT(bt),
+   inval:'Back below <b>'+lv(cw)+'</b> on a 15m close (failed breakout).',
+   status:stBreak(1,cw),support:baseSupport(1),conflict:conflicts(1,'break')});
+ }else{
+  var sd=belowOf(pw,pool).slice(0,2);
+  plans.push({name:'BREAKDOWN BELOW PUT WALL',dir:'SHORT / CONTINUATION',cls:'sh',size:'Reduced size (negative gamma), wider stop',
+   trig:'Acceptance below the put wall <b>'+lv(pw)+'</b>: a 15-minute close below it, then a failed retest from underneath.',
+   entry:'Failed retest of <b>'+lv(pw)+'</b> from below after the 15m close',
+   targets:fmtT(sd),
+   inval:'Reclaim back above <b>'+lv(pw)+'</b> on a 15m close (trap).',
+   status:stBreak(-1,pw),support:baseSupport(-1),conflict:conflicts(-1,'break')});
+  var bl=Math.max(cw,d0cw!=null?d0cw:cw);
+  var lu=aboveOf(cw,pool).slice(0,2);
+  plans.push({name:'BREAKOUT ABOVE CALL WALL',dir:'LONG / CONTINUATION',cls:'lg',size:'Reduced size (negative gamma), wider stop',
+   trig:'Acceptance above the call wall <b>'+lv(cw)+'</b>: a 15-minute close above it, then a held retest.',
+   entry:'Retest of <b>'+lv(cw)+'</b> from above after the 15m close',
+   targets:fmtT(lu),
+   inval:'Back below <b>'+lv(cw)+'</b> on a 15m close (failed breakout).',
+   status:stBreak(1,cw),support:baseSupport(1),conflict:conflicts(1,'break')});
+  if(zg!=null){
+   var rt=aboveOf(zg,pool).slice(0,2);
+   var rs=s>=zg?['ABOVE FLIP','Spot is back above the flip.']:(s>=zg-tol?['AT FLIP \u00b7 WAIT FOR ACCEPTANCE','Spot '+f2(s)+' is testing the flip '+f2(zg)+'.']:['WAITING FOR TRIGGER','Spot '+f2(s)+' is '+f2(zg-s)+' below the flip '+f2(zg)+'.']);
+   plans.push({name:'RECLAIM GAMMA FLIP',dir:'REGIME CHANGE \u00b7 LONG BIAS ONLY AFTER ACCEPTANCE',cls:'fl',size:'Reduced size until price holds above the flip',
+    trig:'A 15-minute close above the gamma flip <b>'+f2(zg)+'</b> plus a held retest. A cross alone is a regime change, not an entry.',
+    entry:'Retest of <b>'+f2(zg)+'</b> after acceptance',
+    targets:fmtT(rt),
+    inval:'Back below <b>'+f2(zg)+'</b> on a 15m close.',
+    status:rs,support:baseSupport(1),conflict:conflicts(1,'break')});
+  }else{
+   plans.push({name:'NO BOTTOM-FISHING',dir:'STAND ASIDE / SHORT BIAS',cls:'fl',size:'Reduced size',
+    trig:'In negative gamma, do not buy weakness at the put wall. Wait for a failed retest after a break.',
+    entry:'Only on a confirmed failed retest of <b>'+lv(pw)+'</b>',
+    targets:fmtT(belowOf(pw,pool).slice(0,2)),
+    inval:'Fast reclaim above <b>'+lv(pw)+'</b>.',
+    status:s<pw?['BELOW PUT WALL','Spot '+f2(s)+' is below the put wall.']:['WAITING FOR TRIGGER','Spot '+f2(s)+' is above the put wall '+lv(pw)+'.'],
+    support:baseSupport(-1),conflict:conflicts(-1,'break')});
+  }
+ }
+ return plans;
+}
+function tradePlansView(d,a){
+ var D0=D[d.ticker],plans=tpPlans(d,a),l=LV[st.tk];
+ var ts='Options: Cboe snapshot '+cboeET(D0.cboe_timestamp)+' (~15 min delayed), options trade time '+fmtAsOf(D0.underlying_last_trade_et)+'. Price: '+(l?'CNBC live '+etT(Date.parse(fixT(l.t))):'snapshot '+fmtAsOf(D0.underlying_last_trade_et))+'.';
+ var h='<div class="panel tp-wrap"><div class="sg-head"><div><div class="sg-title">TRADE PLANS \u00b7 '+d.ticker+'</div><div class="sg-sub">MODEL-BASED IDEAS, NOT GUARANTEED TRADES \u00b7 '+(a.fast?'NEGATIVE GAMMA \u00b7 MOMENTUM, REDUCED SIZE':'POSITIVE GAMMA \u00b7 MEAN REVERSION BETWEEN WALLS')+'</div></div><span class="'+(a.fast?'badge-neg':'badge-pos')+'">'+(a.fast?'FAST':'SLOW')+'</span></div>';
+ h+='<div class="tp-strip">'+TK_ORDER.filter(function(k){return D[k]}).map(function(k){var e=eff(k),aa=analyze(e);return '<button class="tp-chip'+(k===st.tk?' on':'')+'" data-tptk="'+k+'"><b>'+k+'</b><span class="'+(aa.fast?'dn':'up')+'">'+(aa.fast?'\u2212\u03b3':'\uff0b\u03b3')+'</span></button>'}).join('')+'</div>';
+ h+='<div class="note tp-disc"><b>Model-based ideas, not guaranteed trades.</b> Built only from the gamma map, scanner, and premium estimates already on this page. Options data from Cboe is about 15 minutes delayed and open interest updates once a day. Premium is cumulative volume \u00d7 price; it does not show whether trades were bought or sold. A breakout needs acceptance: a 15-minute close beyond the level plus a held retest. Status uses the current price only and cannot confirm acceptance.</div>';
+ plans.forEach(function(p,i){
+  var stc=p.status[0],scl=/INVALID/.test(stc)?'dn':/BEYOND|AT /.test(stc)?'amb':'bl';
+  h+='<div class="tp"><div class="tp-h"><span class="tp-n">'+(i+1)+'</span><div class="tp-t"><b>'+p.name+'</b><span class="tp-d '+p.cls+'">'+p.dir+'</span></div></div>'
+   +'<div class="tp-status '+scl+'"><b>'+stc+'</b><span>'+p.status[1]+'</span></div>'
+   +'<div class="tp-g"><i>TRIGGER</i><span>'+p.trig+'</span><i>ENTRY</i><span>'+p.entry+'</span><i>TARGETS</i><span>'+p.targets+'</span><i>INVALID</i><span>'+p.inval+'</span><i>SIZE</i><span>'+p.size+'</span></div>'
+   +'<div class="tp-s"><div class="tp-k up">SUPPORTING DATA</div><ul>'+p.support.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'
+   +'<div class="tp-s"><div class="tp-k amb">CONFLICTING DATA</div>'+(p.conflict.length?'<ul>'+p.conflict.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<div class="tp-none">No conflicting data flagged by these checks.</div>')+'</div>'
+   +'<div class="tp-ts">'+ts+'</div></div>';
+ });
+ return h+'</div>';
+}
+
+/* --- Phone navigation helpers (Dec 18) --- */
+var TAB_ORDER=['levels','spxgex','scanner','flow','opex','chart','weekly','playbook','strikes','profile','grid','plans'];
+function isPhoneNav(){return window.matchMedia('(max-width:899px)').matches}
+function navTopInset(){var tb=document.getElementById('tabs');if(!isPhoneNav())return 0;return tb.getBoundingClientRect().height}
+function scrollTabContentIntoView(){
+ var tb=document.getElementById('tabs'),v=document.getElementById('view');
+ var smooth=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ var y;
+ if(isPhoneNav()){y=v.getBoundingClientRect().top+window.scrollY-tb.getBoundingClientRect().height-6}
+ else{y=tb.getBoundingClientRect().top+window.scrollY-8}
+ y=Math.max(0,Math.round(y));
+ if(Math.abs(window.scrollY-y)>2){try{window.scrollTo({top:y,behavior:smooth?'smooth':'auto'})}catch(e){window.scrollTo(0,y)}}
+}
+function goTab(p){if(TAB_ORDER.indexOf(p)<0)return;st.tab=p;render();scrollTabContentIntoView()}
+(function(){
+ var v=document.getElementById('view'),sx=0,sy=0,st0=0,track=false;
+ function inHScroll(el){while(el&&el!==v&&el!==document.body){if(el.nodeType===1){var ox=getComputedStyle(el).overflowX;if((ox==='auto'||ox==='scroll')&&el.scrollWidth>el.clientWidth+2)return true;var tn=el.tagName;if(tn==='SELECT'||tn==='INPUT'||tn==='TEXTAREA')return true}el=el.parentNode}return false}
+ v.addEventListener('touchstart',function(e){track=false;if(!isPhoneNav()||e.touches.length!==1)return;var t=e.touches[0];if(t.clientX<24||t.clientX>window.innerWidth-24)return;if(inHScroll(e.target))return;sx=t.clientX;sy=t.clientY;st0=Date.now();track=true},{passive:true});
+ v.addEventListener('touchcancel',function(){track=false},{passive:true});
+ v.addEventListener('touchend',function(e){if(!track)return;track=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Date.now()-st0>600||Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy))return;
+  var i=TAB_ORDER.indexOf(st.tab);if(i<0)i=0;var n=dx<0?i+1:i-1;if(n<0||n>=TAB_ORDER.length)return;goTab(TAB_ORDER[n])},{passive:true});
+})();
+document.getElementById('tabs').addEventListener('click',function(e){var t=e.target.closest('button');if(t){goTab(t.dataset.p)}});
 document.getElementById('rf').addEventListener('click',function(){refresh(true)});
 document.getElementById('hz').addEventListener('click',function(e){var b=e.target.closest('[data-hz]');if(b&&!b.disabled){st.hz=b.dataset.hz;prefSave();render()}});
 document.getElementById('asof').addEventListener('click',function(e){if(e.target.closest('#au')){st.auto=!st.auto;prefSave();if(st.auto){OS.tried=0;autoTick()}render(false)}});
 setInterval(autoTick,5000);
 document.getElementById('view').addEventListener('click',function(e){var t=e.target.closest('[data-z]');if(t){st.zoom=t.dataset.z;prefSave();render()}var f=e.target.closest('[data-tf]');if(f){st.tf=+f.dataset.tf;prefSave();render()}var f5=e.target.closest('[data-tf5]');if(f5){st.tf5=+f5.dataset.tf5;prefSave();render()}var rg=e.target.closest('[data-rg]');if(rg){st.rng=rg.dataset.rg;prefSave();render();return}var tg=e.target.closest('[data-tg]');if(tg){st[tg.dataset.tg]=!st[tg.dataset.tg];prefSave();render();return}
  var sm=e.target.closest('[data-spxm]');if(sm){st.spxMode=sm.dataset.spxm;render();return}
- var sw=e.target.closest('[data-swtk]');if(sw&&D[sw.dataset.swtk]){st.tk=sw.dataset.swtk;if(st.tab==='scanner')st.tab='levels';render();return}
+  var tp=e.target.closest('[data-tptk]');if(tp&&D[tp.dataset.tptk]){st.tk=tp.dataset.tptk;render();scrollTabContentIntoView();return}
+ var sw=e.target.closest('[data-swtk]');if(sw&&D[sw.dataset.swtk]){st.tk=sw.dataset.swtk;if(st.tab==='scanner')st.tab='levels';render();scrollTabContentIntoView();return}
  var cp=e.target.closest('[data-cplevels]');if(cp){var tk=cp.dataset.cplevels,D0=D[tk],gp=D0&&D0.gex_profile,b=gp&&gp.es_basis?gp.es_basis.basis:null;
   var lines=[tk+' GEX Levels ('+cboeET(D0.cboe_timestamp)+' Cboe delayed)',
    'Spot: '+f2(eff(tk).spot)+(b!=null?' | ES: '+f2(eff(tk).spot+b)+' (basis '+(b>=0?'+':'')+f2(b)+')':''),
