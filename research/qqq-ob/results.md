@@ -2,9 +2,25 @@
 
 Prepared Saturday, January 2, 2027 (ET). Real Yahoo Finance bars only. Nothing was added to the live desk. No paid data, no orders.
 
+## Script used
+
+The follow-up source is TradingView **VOB + Market Delta** by ant187:
+https://www.tradingview.com/script/vWVjWkvP-VOB-Market-Delta/
+
+That script is closed-source. Pine source requests returned unauthorized. The retest below follows the script's public inputs, not hidden code:
+
+- Structure pivot length 5. An order block forms when a bar closes through the last unbroken pivot.
+- Max leg search 100 bars. Zone height defaults to ATR cap, multiplier 1.
+- Max 4 order blocks per side. Overlap filter skips a new overlapping zone.
+- Mitigation default is close beyond the zone.
+- Market delta resets on the RTH session. Confirmed z-score is off by default; z threshold 0.5 when used.
+- Premium/discount uses a 50-bar dealing range. FVG is the 3-bar wick gap.
+
+Chart-bar delta here is an estimate (`+volume` on an up-close, `−volume` on a down-close). The script says its built-in delta matches MD+OH v1.5, but that formula is not public in this workspace. True lower-timeframe delta is therefore **untested**.
+
 ## Bottom line
 
-**No repeatable QQQ intraday edge survived.** Volume order-block retests, with or without the desk framework filters, did not clear the Stage 3 bar: positive after costs, positive in both halves, still positive without the top 5 trades, and stable across years.
+**No repeatable QQQ intraday edge survived.** Neither the first order-block reconstruction nor the later VOB + Market Delta reconstruction cleared the Stage 3 bar: positive after costs, positive in both halves, still positive without the top 5 trades, and stable across years.
 
 The closest hourly slice is a **paper note only**, not a strategy to trade:
 
@@ -54,14 +70,30 @@ Only one hourly slice stayed positive after removing the top 5 trades:
 
 It fails 2025, has a sub-50% win rate, and the leftover edge after the top 5 trades is +0.024%. Framework + high VIX with the same wide stop was +0.089% overall and −0.048% without the top 5 trades.
 
+## VOB + Market Delta reconstruction on QQQ
+
+Hourly, through Dec 28, 2026, stop at the zone low, 2 bp cost:
+
+| Rule | Exit | n | Win % | Avg net % | Ex-top-5 % | H1 % | H2 % |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Bull OB tap | Same-day close | 77 | 39.0 | −0.010 | −0.105 | −0.080 | +0.058 |
+| Bull OB tap | Next close | 75 | 25.3 | −0.079 | −0.233 | −0.103 | −0.055 |
+| Tap + session cum delta > 0 | Next close | 36 | 38.9 | +0.170 | −0.160 | +0.322 | +0.018 |
+| Tap + discount | Next close | 48 | 20.8 | −0.080 | −0.290 | −0.131 | −0.030 |
+| Tap + desk framework | Next close | 44 | 20.5 | −0.195 | −0.422 | −0.216 | −0.174 |
+| Tap + z-score ≥ 0.5 | Next close | 17 | 23.5 | −0.019 | −0.591 | −0.216 | +0.157 |
+
+No hourly slice stayed positive without its top 5 trades. 15-minute and 5-minute taps also failed that check. FVG overlap produced only 1 hourly trade, so that confluence is untested.
+
 ## Strategy decision
 
-Do **not** add an order-block setup to the live desk or the Stage 4 preview.
+Do **not** add an order-block setup to the live desk or the Stage 4 preview. The published VOB + Market Delta script did not produce a repeatable QQQ intraday edge under these reconstructed rules.
 
 If this is paper-logged later, the only rule worth watching is the hourly plain retest with the wide stop and next-close exit. It is **untested as a live edge** and failed the 2025 year check. It is not a replacement for the frozen hourly lower-green retest lead already on the preview.
 
 ## Files
 
-- `backtest_qqq_ob.py` — first pass
+- `backtest_qqq_ob.py` — first-pass reconstruction
 - `backtest_qqq_ob_stops.py` — wider-stop / no-stop pass
-- `results.json`, `results_stops.json` — full ledgers
+- `backtest_vob_md.py` — VOB + Market Delta reconstruction
+- `results.json`, `results_stops.json`, `results_vob_md.json` — full ledgers
